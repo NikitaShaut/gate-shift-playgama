@@ -3007,7 +3007,6 @@ function applyLanguageButtons() {
             setLanguage('ru');
         };
         
-        setLanguage(currentLanguage);
         
         let unlocked = Math.max(
             1,
@@ -4427,6 +4426,8 @@ $('vibrationToggle').onclick = () => {
 };
 
 updateVibrationButton();
+
+setLanguage(currentLanguage);
 
         $('playBtn').onclick = () => {
             startLevel(unlocked);

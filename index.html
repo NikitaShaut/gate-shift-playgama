@@ -4317,10 +4317,16 @@ updateVibrationButton();
             typeof window.bridge.initialize === 'function'
         ) {
             window.bridge.initialize()
-                .then(() => {
-                    playgamaReady = true;
-                    console.log('Playgama Bridge готов');
-                })
+            .then(() => {
+                playgamaReady = true;
+            
+                window.bridge.platform.sendMessage('game_ready')
+                    .catch((error) => {
+                        console.warn('Не удалось отправить game_ready:', error);
+                    });
+            
+                console.log('Playgama Bridge готов');
+            })
                 .catch((error) => {
                     console.warn('Playgama Bridge недоступен:', error);
                 });

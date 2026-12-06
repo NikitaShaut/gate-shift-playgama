@@ -3056,13 +3056,15 @@ function failLevel() {
         'TIME IS UP';
 
     $('modalTitle').textContent =
-        'Время вышло!';
+        currentLanguage === 'en' ? 'Time is up!' : 'Время вышло!';
 
     $('modalText').textContent =
-        'Не успел вывести все блоки. Попробуй ещё раз!';
+        currentLanguage === 'en'
+            ? 'You ran out of time. Try again!'
+            : 'Не успел вывести все блоки. Попробуй ещё раз!';
 
     $('modalNext').textContent =
-        'ПОПРОБОВАТЬ СНОВА ↻';
+        currentLanguage === 'en' ? 'TRY AGAIN ↻' : 'ПОПРОБОВАТЬ СНОВА ↻';
 
     $('modal').classList.add('show');
 }
@@ -3133,7 +3135,7 @@ function updateHome() {
     const completed = Math.max(0, unlocked - 1);
 
     $('homeProgress').textContent =
-        'ПРОЙДЕНО: ' + completed;
+    (currentLanguage === 'en' ? 'COMPLETED: ' : 'ПРОЙДЕНО: ') + completed;
 
     $('statsCompleted').textContent = completed;
 
@@ -3438,16 +3440,34 @@ if (number === 126) {
 
 }
 
-            $('levelTitle').textContent =
-                'Уровень ' + String(level).padStart(2, '0');
+$('levelTitle').textContent =
+    (currentLanguage === 'en' ? 'Level ' : 'Уровень ') +
+    String(level).padStart(2, '0');
 
-            $('instruction').textContent =
-                levelData.hint
+const englishHints = {
+    'Не спеши. Освобождай проходы в правильном порядке.':
+        'Take your time. Clear the paths in the right order.',
+    'Фигуры мешают друг другу. Сначала освободи пространство.':
+        'The blocks are in each other’s way. Clear some space first.',
+    'Найди переключатель и открой закрытый выход.':
+        'Find the switch and unlock the exit.',
+    'Найди путь для каждого блока к выходу своего цвета.':
+        'Find a path for every block to its matching exit.',
+    'Найди переключатель и открой нужный выход.':
+        'Find the switch and unlock the correct exit.'
+};
 
-            $('moveCount').textContent = moves;
+$('instruction').textContent =
+    currentLanguage === 'en'
+        ? (englishHints[levelData.hint] || 'Move every block to its matching exit.')
+        : levelData.hint;
 
-            $('remaining').textContent =
-                'Осталось блоков: ' + blocks.length;
+$('moveCount').textContent = moves;
+
+$('remaining').textContent =
+    currentLanguage === 'en'
+        ? 'Blocks left: ' + blocks.length
+        : 'Осталось блоков: ' + blocks.length;
 
             const totalBlocks = levelData.blocks.length;
             const completedBlocks = totalBlocks - blocks.length;
@@ -4159,13 +4179,18 @@ function playVictoryEffect() {
             $('modalEyebrow').textContent =
                 'LEVEL ' + String(level).padStart(2, '0') + ' COMPLETE';
 
-            $('modalTitle').textContent = 'Отлично!';
+        $('modalTitle').textContent =
+            currentLanguage === 'en' ? 'Great job!' : 'Отлично!';
 
-            $('modalText').textContent =
-                'Все блоки нашли свои выходы. Ходов: ' + moves + '.';
-
-              $('modalNext').textContent =
-            'СЛЕДУЮЩИЙ УРОВЕНЬ ↗';
+        $('modalText').textContent =
+            currentLanguage === 'en'
+                ? 'All blocks found their exits. Moves: ' + moves + '.'
+                : 'Все блоки нашли свои выходы. Ходов: ' + moves + '.';
+        
+        $('modalNext').textContent =
+            currentLanguage === 'en'
+                ? 'NEXT LEVEL ↗'
+                : 'СЛЕДУЮЩИЙ УРОВЕНЬ ↗';
 
             showInterstitialThen(() => {
             

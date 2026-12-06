@@ -4350,28 +4350,35 @@ updateVibrationButton();
     window.bridge.advertisement.on(
         'interstitial_state_changed',
         (state) => {
-
+        
+            if (state === 'opened' && audioContext) {
+                audioContext.suspend();
+            }
+        
             if (
                 (state === 'closed' || state === 'failed') &&
-                !finished
-            ) {
-                finished = true;
-                callback();
-            }
-
-        }
-    );
-
-    try {
-        window.bridge.advertisement.showInterstitial();
-    } catch (error) {
-        if (!finished) {
-            finished = true;
-            callback();
-        }
-    }
-}
+                        !finished
+                    ) {
+                        finished = true;
+                                    if (audioContext && soundEnabled) {
+                        audioContext.resume();
+                    }
+                        callback();
+                    }
         
+                }
+            );
+
+            try {
+                window.bridge.advertisement.showInterstitial();
+            } catch (error) {
+                if (!finished) {
+                    finished = true;
+                    callback();
+                }
+            }
+        }
+                
             </script>
 
 </body>

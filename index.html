@@ -2893,8 +2893,8 @@ return {
 
         /* LANGUAGE SETTINGS */
         
-        let currentLanguage =
-            localStorage.getItem('gateShiftLanguage') || 'en';
+    let currentLanguage =
+        localStorage.getItem('gateShiftLanguage') === 'ru' ? 'ru' : 'en';
         
 function applyLanguageButtons() {
 
@@ -2917,6 +2917,8 @@ function applyLanguageButtons() {
 
     $('achievementsBack').textContent =
         isEnglish ? '← BACK' : '← НАЗАД';
+    $('modalHome').textContent =
+        isEnglish ? 'BACK TO MENU' : 'В ГЛАВНОЕ МЕНЮ';
 
     document.querySelector('#achievements .eyebrow').textContent =
         isEnglish ? 'YOUR REWARDS' : 'ТВОИ НАГРАДЫ';
@@ -4317,6 +4319,7 @@ $('settingsBtn').onclick = () => {
 };
 
 $('settingsBack').onclick = () => {
+    updateHome();
     show('home');
 };
 

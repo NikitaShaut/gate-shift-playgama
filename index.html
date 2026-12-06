@@ -1,0 +1,4309 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f5ead7">
+
+    <title>GATE SHIFT</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap');
+
+        :root {
+            --paper: #f5ead7;
+            --ink: #29352f;
+            --muted: #7c887b;
+            --orange: #f17b50;
+            --teal: #53b9a5;
+            --yellow: #f3c75e;
+            --blue: #6c9ed6;
+            --pink: #d98eb1;
+            --green: #83b77c;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 12% 15%, #fff5df 0, transparent 35%),
+                radial-gradient(ellipse at 90% 85%, #dce8d3 0, transparent 38%),
+                var(--paper);
+            touch-action: pan-y;
+        }
+
+        button {
+            font: inherit;
+            border: 0;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 4px;
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .texture {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.22;
+            background-image: radial-gradient(#9b8a6b 0.65px, transparent 0.65px);
+            background-size: 13px 13px;
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding:
+                max(18px, env(safe-area-inset-top))
+                max(18px, env(safe-area-inset-right))
+                max(18px, env(safe-area-inset-bottom))
+                max(18px, env(safe-area-inset-left));
+        }
+
+        .screen.active {
+            display: flex;
+            animation: screenAppear 0.35s ease both;
+        }
+
+        @keyframes screenAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 1.5px;
+        }
+
+        .brand span {
+            color: var(--orange);
+        }
+
+        .pill {
+            padding: 9px 13px;
+            background: #fff8e9;
+            border: 1px solid #e8dcc5;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .primary {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 17px;
+            background: var(--ink);
+            color: #fff8e9;
+            font-weight: 900;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 0 #17211d;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #17211d;
+        }
+
+        .primary:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .secondary {
+            padding: 13px 17px;
+            background: #fff8e9;
+            border: 1px solid #e8dcc5;
+            border-radius: 14px;
+            font-weight: 800;
+        }
+
+        .eyebrow {
+            color: #9a8d75;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+
+        /* ГЛАВНОЕ МЕНЮ */
+
+#home {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+        #home .topline {
+            animation: slideDown 0.65s 0.05s both;
+        }
+
+        .home-layout {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            max-width: 1050px;
+            min-height: 0;
+            margin: 0 auto;
+            padding: 12px 0;
+        }
+
+        .hero {
+            position: relative;
+            margin: 0;
+            padding: 8px 0;
+            animation: slideUp 0.7s 0.12s both;
+        }
+
+        h1 {
+            margin: 17px 0 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(58px, 13vw, 100px);
+            font-weight: 900;
+            line-height: 0.86;
+            letter-spacing: -4px;
+        }
+
+        h1 .shift {
+            color: var(--orange);
+        }
+
+        .subtitle {
+            max-width: 340px;
+            color: #788176;
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.6;
+        }
+
+        .home-action {
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            animation: slideUp 0.7s 0.25s both;
+        }
+
+        .art {
+            position: relative;
+            width: 100%;
+            height: clamp(150px, 28vh, 260px);
+            margin: 5px 0 20px;
+            perspective: 700px;
+        }
+
+        .art-floor {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 12px;
+            height: 34%;
+            background: #dfd2b9;
+            border-radius: 50%;
+            transform: rotate(-7deg);
+            box-shadow: 0 12px 0 #c9b99d;
+        }
+
+        .art-block {
+            position: absolute;
+            width: clamp(54px, 13vw, 82px);
+            height: clamp(54px, 13vw, 82px);
+            border-radius: 19px;
+            box-shadow:
+                inset -7px -8px 0 #00000012,
+                0 13px 18px #9a806333;
+            animation: floatBlock 3.5s ease-in-out infinite;
+        }
+
+        .art-block::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 3px solid #ffffff8a;
+            border-radius: 11px;
+        }
+
+        .art-a {
+            left: 16%;
+            top: 34%;
+            background: var(--orange);
+            transform: rotate(-12deg);
+            animation-delay: -0.5s;
+        }
+
+        .art-b {
+            left: 43%;
+            top: 12%;
+            width: clamp(68px, 16vw, 94px);
+            height: clamp(68px, 16vw, 94px);
+            background: var(--teal);
+            transform: rotate(9deg);
+            animation-delay: -1.5s;
+        }
+
+        .art-c {
+            right: 12%;
+            top: 43%;
+            width: clamp(48px, 11vw, 66px);
+            height: clamp(48px, 11vw, 66px);
+            background: var(--yellow);
+            transform: rotate(17deg);
+            animation-delay: -2.2s;
+        }
+
+        .portal {
+            position: absolute;
+            right: 12%;
+            top: 0;
+            width: clamp(48px, 12vw, 72px);
+            height: clamp(75px, 18vw, 112px);
+            border: 9px solid var(--blue);
+            border-bottom: 0;
+            border-radius: 45px 45px 0 0;
+            transform: rotate(12deg);
+            opacity: 0.85;
+            animation: portalGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes floatBlock {
+            0%, 100% {
+                translate: 0 0;
+            }
+            50% {
+                translate: 0 -12px;
+            }
+        }
+
+        @keyframes portalGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 0 #6c9ed600);
+                opacity: 0.75;
+            }
+            50% {
+                filter: drop-shadow(0 0 12px #6c9ed688);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .play-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 60px;
+            font-size: 15px;
+        }
+        
+        #achievementsBtn {
+    flex-shrink: 0;
+    animation: achievementPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes achievementPulse {
+    0%, 100% {
+        box-shadow: 0 4px 0 #17211d;
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 4px 12px #e18b4f66;
+        transform: scale(1.015);
+    }
+}
+
+.play-arrow {
+    width: 25px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+}
+
+.play-arrow span {
+    position: relative;
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.play-arrow span::before,
+.play-arrow span::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 8px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.play-arrow span::before {
+    top: -3px;
+    transform: rotate(45deg);
+    transform-origin: right center;
+}
+
+.play-arrow span::after {
+    top: 3px;
+    transform: rotate(-45deg);
+    transform-origin: right center;
+}
+
+.play-button:hover .play-arrow {
+    transform: translateX(4px);
+}
+
+        .home-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            padding-top: 12px;
+            color: #9b927f;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            animation: slideUp 0.7s 0.35s both;
+        }
+
+        /* ИГРОВОЙ ЭКРАН */
+
+        .game-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .game-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .game-tools {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tool {
+            padding: 10px 12px;
+            background: #fff8e9;
+            border: 1px solid #e8dcc5;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .progress-line {
+            height: 7px;
+            margin: 18px 0 20px;
+            overflow: hidden;
+            background: #e6dbc5;
+            border-radius: 20px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: var(--teal);
+            border-radius: 20px;
+            transition: width 0.25s;
+        }
+
+        .instruction {
+            margin: 0 0 15px;
+            color: #788176;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .board-wrap {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            margin: 10px 0;
+        }
+
+        .board {
+            position: relative;
+            width: min(88vw, 430px, 55vh);
+            aspect-ratio: 1;
+            padding: 12px;
+            background: #d8cbb2;
+            border-radius: 24px;
+            box-shadow:
+                inset 0 3px 8px #8e7c5c44,
+                0 12px 0 #c5b594,
+                0 20px 30px #9c8b6a30;
+        }
+
+        .grid,
+        .blocks {
+            position: absolute;
+            inset: 12px;
+            display: grid;
+            grid-template-columns: repeat(var(--board-size, 6), 1fr);
+            grid-template-rows: repeat(var(--board-size, 6), 1fr);
+            gap: 5px;
+        }
+
+        .cell {
+            background: #f1e7d5;
+            border-radius: 7px;
+            box-shadow: inset 0 2px 3px #b5a68b35;
+        }
+        
+        .cell.cutout {
+            background: transparent;
+            box-shadow: none;
+            visibility: hidden;
+        }
+
+        .gates {
+            position: absolute;
+            inset: 12px;
+            pointer-events: none;
+        }
+
+        .gate {
+            position: absolute;
+            width: 12px;
+            height: calc((100% - 25px) / 6);
+            background: var(--gate);
+            border-radius: 8px;
+            box-shadow: 0 0 0 3px #ffffff80;
+        }
+
+.gate.locked {
+    opacity: 1;
+    filter: none;
+    box-shadow:
+        0 0 0 3px #ffffff90,
+        0 0 12px var(--gate);
+}
+
+.gate.locked::after {
+    content: "🔒";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    background: #20252299;
+    border-radius: 6px;
+    text-shadow: 0 1px 3px #000;
+}
+        .gate.left {
+            left: -9px;
+        }
+
+        .gate.right {
+            right: -9px;
+        }
+
+        .gate.top {
+            top: -9px;
+            width: calc((100% - 25px) / 6);
+            height: 12px;
+        }
+
+        .gate.bottom {
+            bottom: -9px;
+            width: calc((100% - 25px) / 6);
+            height: 12px;
+        }
+
+        .blocks {
+            pointer-events: none;
+        }
+        
+        .switch-cell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: radial-gradient(
+        circle,
+        #fff2a8 0%,
+        #f5c84b 45%,
+        #a96d20 100%
+    );
+    box-shadow:
+        0 0 8px #ffd45a,
+        0 0 18px #ffbd3b99,
+        inset 0 2px 4px #ffffffaa;
+    pointer-events: none;
+}
+
+.switch-cell span {
+    font-size: clamp(14px, 3vw, 22px);
+    filter: drop-shadow(0 1px 2px #704313);
+}
+
+.switch-cell::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    right: 3px;
+    bottom: 3px;
+    border-radius: 50%;
+    background: var(--switch-color);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 7px var(--switch-color);
+}
+
+.obstacle {
+    position: relative;
+    z-index: 1;
+    border-radius: 9px;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #65716c,
+            #65716c 5px,
+            #505c57 5px,
+            #505c57 10px
+        );
+    box-shadow:
+        inset 0 2px 3px #ffffff35,
+        inset 0 -4px 5px #26332e55,
+        0 3px 5px #77654b45;
+    pointer-events: none;
+}
+
+.obstacle::after {
+    content: "";
+    position: absolute;
+    inset: 25%;
+    border: 2px solid #d5ded8aa;
+    border-radius: 4px;
+    transform: rotate(45deg);
+}
+
+.moving-obstacle {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #e18b4f,
+            #e18b4f 5px,
+            #c66d3b 5px,
+            #c66d3b 10px
+        );
+    box-shadow:
+        0 0 0 2px #f4b477,
+        0 0 12px #e18b4f99,
+        inset 0 2px 3px #ffffff55;
+    animation: movingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes movingPulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+
+        .block {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+            touch-action: none;
+            border-radius: 11px;
+            box-shadow:
+                inset -5px -6px 0 #00000016,
+                inset 3px 3px 0 #ffffff66,
+                0 5px 8px #77654b45;
+            cursor: grab;
+            transition:
+                filter 0.18s ease,
+                box-shadow 0.18s ease,
+                scale 0.18s ease,
+                grid-column 0.13s cubic-bezier(0.2, 0.8, 0.2, 1),
+                grid-row 0.13s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .block::after {
+            content: "";
+            position: absolute;
+            inset: 23%;
+            border: 2px solid #ffffff91;
+            border-radius: 7px;
+        }
+
+           .block.dragging {
+            z-index: 5;
+            scale: 1.045;
+            filter: brightness(1.1) saturate(1.08);
+            box-shadow:
+                0 15px 25px #65533b66,
+                inset -5px -6px 0 #00000016,
+                inset 3px 3px 0 #ffffff88;
+            cursor: grabbing;
+        }
+        
+        .block.exiting {
+    pointer-events: none;
+    animation: blockExit 0.28s ease-in forwards;
+}
+
+@keyframes blockExit {
+    0% {
+        scale: 1;
+        opacity: 1;
+        filter: brightness(1);
+    }
+    45% {
+        scale: 1.15;
+        opacity: 0.9;
+        filter: brightness(1.8);
+    }
+    100% {
+        scale: 0.35;
+        opacity: 0;
+        filter: brightness(2);
+    }
+}
+        
+        .block .dot {
+            position: absolute;
+            top: 8px;
+            right: 9px;
+            width: 7px;
+            height: 7px;
+            background: #ffffffa8;
+            border-radius: 50%;
+        }
+
+        .game-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+            color: #7c887b;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .moves {
+            padding: 10px 13px;
+            background: #fff8e9;
+            border-radius: 12px;
+        }
+        
+        #timer.timer-warning {
+                color: #b94b3e;
+                background: #ffe1d8;
+                animation: timerPulse 0.8s ease-in-out infinite alternate;
+            }
+            
+            @keyframes timerPulse {
+                from {
+                    transform: scale(1);
+                }
+                to {
+                    transform: scale(1.04);
+                }
+        }
+
+        /* ОКНО ЗАВЕРШЕНИЯ */
+
+        .modal {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #29352f77;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.2s ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 340px;
+            padding: 28px 23px;
+            background: var(--paper);
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 60px #26352c55;
+            animation: modalPop 0.3s ease both;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-card h2 {
+            margin: 5px 0 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+        }
+
+        .modal-card p {
+            margin: 0 0 20px;
+            color: #788176;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        /* ПЛАНШЕТЫ И КОМПЬЮТЕРЫ */
+
+        @media (min-width: 700px) {
+            .screen {
+                padding:
+                    max(26px, env(safe-area-inset-top))
+                    max(5vw, 36px)
+                    max(26px, env(safe-area-inset-bottom));
+            }
+
+            #home {
+                overflow: hidden;
+            }
+
+            .home-layout {
+                display: grid;
+                grid-template-columns: 1fr 0.9fr;
+                align-items: center;
+                gap: clamp(35px, 6vw, 90px);
+                padding: 20px 0;
+            }
+
+            .hero {
+                padding-left: 2vw;
+            }
+
+            h1 {
+                font-size: clamp(76px, 9vw, 118px);
+            }
+
+            .home-action {
+                max-width: 460px;
+            }
+
+            .art {
+                height: clamp(220px, 35vh, 330px);
+                margin-bottom: 25px;
+            }
+
+            .board {
+                width: min(55vh, 480px, 65vw);
+            }
+
+            .game-head,
+            .progress-line,
+            .instruction,
+            .board-wrap,
+            .game-footer {
+                width: min(900px, 100%);
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* НЕВЫСОКИЕ ЭКРАНЫ */
+
+        @media (max-height: 650px) {
+            .screen {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .home-layout {
+                padding: 4px 0;
+            }
+
+            .hero {
+                padding: 4px 0;
+            }
+
+            h1 {
+                margin: 10px 0;
+                font-size: clamp(48px, 10vh, 70px);
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .art {
+                height: 125px;
+                margin: 0 0 12px;
+            }
+
+            .play-button {
+                min-height: 52px;
+                padding: 14px;
+            }
+
+            .home-bottom {
+                padding-top: 6px;
+            }
+
+            .board-wrap {
+                min-height: 0;
+            }
+
+            .board {
+                width: min(65vw, 48vh, 360px);
+            }
+        }
+
+        /* ШИРОКИЙ ЭКРАН */
+
+        @media (min-width: 1000px) and (min-height: 650px) {
+            .home-layout {
+                max-width: 1100px;
+            }
+
+            .hero {
+                padding-left: 30px;
+            }
+        }
+
+        /* УМЕНЬШЕНИЕ АНИМАЦИЙ ПО НАСТРОЙКАМ УСТРОЙСТВА */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* ЭФФЕКТ ПОБЕДЫ */
+
+.board {
+    overflow: hidden;
+}
+
+.board.victory {
+    animation: victoryFlash 0.45s ease;
+}
+
+@keyframes victoryFlash {
+    0% { filter: brightness(1); }
+    35% { filter: brightness(1.35) saturate(1.4); }
+    100% { filter: brightness(1); }
+}
+
+.victory-particle {
+    position: absolute;
+    z-index: 15;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    pointer-events: none;
+    animation: particleBurst 650ms ease-out forwards;
+}
+
+@keyframes particleBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--move-x), var(--move-y))
+            scale(0.2)
+            rotate(220deg);
+    }
+}
+        
+        /* ЭКРАН НАСТРОЕК */
+
+.settings-content {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 35px 0;
+}
+
+.settings-content h2 {
+    margin: 14px 0 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+}
+
+.settings-content p {
+    color: #788176;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.theme-option {
+    min-height: 90px;
+    padding: 18px 12px;
+    background: #fff8e9;
+    border: 2px solid #e8dcc5;
+    border-radius: 17px;
+    font-size: 15px;
+    font-weight: 900;
+    transition: 0.2s ease;
+}
+
+.theme-option.active {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #f17b5025;
+}
+
+/* ТЁМНАЯ ТЕМА */
+
+body.dark-theme {
+    --paper: #171d20;
+    --ink: #edf2ed;
+    --muted: #9aa79f;
+    background:
+        radial-gradient(ellipse at 12% 15%, #283b3b 0, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #242b38 0, transparent 40%),
+        var(--paper);
+    color: var(--ink);
+}
+
+body.dark-theme .pill,
+body.dark-theme .secondary,
+body.dark-theme .tool,
+body.dark-theme .moves,
+body.dark-theme .theme-option {
+    background: #252e30;
+    border-color: #3a4747;
+    color: #edf2ed;
+}
+
+body.dark-theme .subtitle,
+body.dark-theme .instruction,
+body.dark-theme .settings-content p,
+body.dark-theme .modal-card p {
+    color: #a4b0a7;
+}
+
+body.dark-theme .board {
+    background: #303b3c;
+    box-shadow:
+        inset 0 3px 8px #00000055,
+        0 12px 0 #20292a,
+        0 20px 30px #00000040;
+}
+
+body.dark-theme .cell {
+    background: #20292b;
+    box-shadow: inset 0 2px 3px #00000040;
+}
+
+body.dark-theme .art-floor {
+    background: #303a39;
+    box-shadow: 0 12px 0 #202a29;
+}
+
+body.dark-theme .progress-line {
+    background: #303b3c;
+}
+
+body.dark-theme .modal-card {
+    background: #20292b;
+    color: #edf2ed;
+}
+
+body.dark-theme .primary {
+    background: #e8eee8;
+    color: #202a27;
+    box-shadow: 0 6px 0 #aab8ad;
+}
+
+body.dark-theme .primary:active {
+    box-shadow: 0 2px 0 #aab8ad;
+}
+
+body.dark-theme .theme-option.active {
+    border-color: var(--orange);
+}
+        
+        /* ДОСТИЖЕНИЯ */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.achievement-card {
+    min-width: 0;
+    padding: 16px 12px;
+    border-radius: 16px;
+    border: 2px solid #e8dcc5;
+    background: #fff8e9;
+    transition: 0.2s ease;
+}
+
+.achievement-icon {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.achievement-name {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.achievement-desc {
+    margin-top: 5px;
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.achievement-card.locked {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+
+.achievement-card.unlocked {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px #f17b5020;
+}
+
+body.dark-theme .achievement-card {
+    background: #202820;
+    border-color: #39443a;
+}
+
+body.dark-theme .achievement-card.unlocked {
+    border-color: var(--orange);
+}
+        
+    </style>
+</head>
+
+<body>
+
+    <div id="app">
+
+        <div class="texture"></div>
+
+        <!-- ГЛАВНОЕ МЕНЮ -->
+
+        <section class="screen active" id="home">
+
+            <div class="topline">
+
+                <div class="brand">
+                    GATE <span>SHIFT</span>
+                </div>
+
+            <button class="pill" id="settingsBtn">
+                ⚙ НАСТРОЙКИ
+            </button>
+
+            </div>
+
+            <div class="home-layout">
+
+                <div class="hero">
+
+                    <div class="eyebrow">
+                        A little shift changes everything
+                    </div>
+
+                    <h1>
+                        GATE<br>
+                        <span class="shift">SHIFT.</span>
+                    </h1>
+
+                    <div class="subtitle">
+                        Найди путь для каждого блока.
+                        Совмести цвета. Открой выход.
+                    </div>
+
+                </div>
+
+                <div class="home-action">
+
+                    <div class="art">
+
+                        <div class="art-floor"></div>
+                        <div class="portal"></div>
+
+                        <div class="art-block art-a"></div>
+                        <div class="art-block art-b"></div>
+                        <div class="art-block art-c"></div>
+
+                    </div>
+
+                    <button class="primary play-button" id="playBtn">
+                        <span>НАЧАТЬ ИГРУ</span>
+                                <span class="play-arrow" aria-hidden="true">
+                        <span></span>
+                    </span>
+                    </button>
+
+                            </div>
+
+            </div>
+
+      <button class="secondary" id="achievementsBtn"
+    style="width: 100%; max-width: 430px; margin: 14px auto 0;">
+    🏆 ДОСТИЖЕНИЯ
+</button>
+    
+            <div class="home-bottom">
+                <span>THINK · MOVE · ESCAPE</span>
+                <span id="homeProgress">ПРОЙДЕНО: 0</span>
+            </div>
+
+        </section>
+
+<!-- ЭКРАН НАСТРОЕК -->
+
+<section class="screen" id="settings">
+
+    <div class="topline">
+        <div class="brand">НАСТРОЙКИ</div>
+        <button class="tool" id="settingsBack">← НАЗАД</button>
+    </div>
+
+    <div class="settings-content">
+
+        <div class="eyebrow">ВНЕШНИЙ ВИД</div>
+
+        <h2>Тема оформления</h2>
+
+        <p>Выбери оформление игры</p>
+
+        <div class="theme-options">
+            <button class="theme-option" id="lightThemeBtn">
+                ☀️ Светлая
+            </button>
+
+            <button class="theme-option" id="darkThemeBtn">
+                🌙 Тёмная
+            </button>
+                </div>
+
+        <div class="eyebrow" style="margin-top: 35px;">ТВОЙ ПРОГРЕСС</div>
+
+        <div class="theme-options">
+            <div class="theme-option">
+                <div style="font-size: 12px; opacity: .7;">ПРОЙДЕНО</div>
+                <div id="statsCompleted" style="font-size: 28px; margin-top: 8px;">0</div>
+            </div>
+
+            <div class="theme-option">
+                <div style="font-size: 12px; opacity: .7;">СЛЕДУЮЩИЙ УРОВЕНЬ</div>
+                <div id="statsNextLevel" style="font-size: 28px; margin-top: 8px;">1</div>
+            </div>
+        </div>
+        
+      
+
+</div>
+        
+            <button class="secondary" id="resetProgressBtn"
+
+            style="width: 100%; margin-top: 30px; color: #d65b50; border-color: #d65b5055;">
+
+            ↻ СБРОСИТЬ ПРОГРЕСС
+
+        </button>
+        
+                <div class="eyebrow" style="margin-top: 35px;">
+            ЗВУК
+        </div>
+
+        <button class="theme-option" id="soundToggle"
+            style="width: 100%; margin-top: 12px;">
+            🔊 ЗВУК: ВКЛ
+        </button>
+        
+        <div class="eyebrow" style="margin-top: 30px;">
+    ВИБРАЦИЯ
+</div>
+
+<button class="theme-option" id="vibrationToggle"
+    style="width: 100%; margin-top: 12px;">
+    📳 ВИБРАЦИЯ: ВКЛ
+</button>
+        
+    </div>
+
+</section>
+
+<section class="screen" id="achievements">
+
+    <div class="topline">
+        <div class="brand">ДОСТИЖЕНИЯ</div>
+        <button class="tool" id="achievementsBack">← НАЗАД</button>
+    </div>
+
+    <div style="width: 100%; max-width: 650px; margin: 25px auto;">
+
+        <div class="eyebrow">
+            ТВОИ НАГРАДЫ
+        </div>
+
+        <div class="achievement-grid">
+
+            <div class="achievement-card locked" id="achievement1">
+                <div class="achievement-icon">🏁</div>
+                <div class="achievement-name">Первый выход</div>
+                <div class="achievement-desc">Пройти 1 уровень</div>
+            </div>
+
+            <div class="achievement-card locked" id="achievement10">
+                <div class="achievement-icon">⭐</div>
+                <div class="achievement-name">Новичок</div>
+                <div class="achievement-desc">Пройти 10 уровней</div>
+            </div>
+
+            <div class="achievement-card locked" id="achievement25">
+                <div class="achievement-icon">🔥</div>
+                <div class="achievement-name">Тактик</div>
+                <div class="achievement-desc">Пройти 25 уровней</div>
+            </div>
+
+            <div class="achievement-card locked" id="achievement50">
+                <div class="achievement-icon">💎</div>
+                <div class="achievement-name">Мастер</div>
+                <div class="achievement-desc">Пройти 50 уровней</div>
+            </div>
+
+            <div class="achievement-card locked" id="achievement100">
+                <div class="achievement-icon">👑</div>
+                <div class="achievement-name">Эксперт</div>
+                <div class="achievement-desc">Пройти 100 уровней</div>
+            </div>
+
+            <div class="achievement-card locked" id="achievement200">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-name">Легенда</div>
+                <div class="achievement-desc">Пройти 200 уровней</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section class="screen" id="game">
+
+            <div class="game-head">
+
+                <div>
+                    <div class="eyebrow">GATE SHIFT</div>
+                    <div class="game-title" id="levelTitle">
+                        Уровень 01
+                    </div>
+                </div>
+
+                <div class="game-tools">
+
+                    <button class="tool" id="restart">
+                        ↻ СБРОС
+                    </button>
+
+                    <button class="tool" id="exitGame">
+                        ✕
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="progress-line">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p class="instruction" id="instruction">
+                Перетащи блок к выходу его цвета
+            </p>
+
+            <div class="board-wrap">
+
+                <div class="board" id="board">
+
+                    <div class="grid" id="grid"></div>
+                    <div class="gates" id="gates"></div>
+                    <div class="blocks" id="blocks"></div>
+
+                </div>
+
+            </div>
+
+        <div class="game-footer">
+
+    <span id="remaining">
+        Осталось блоков: 1
+    </span>
+
+    <span class="moves" id="timer">
+        ВРЕМЯ: <b id="timerValue">00:00</b>
+    </span>
+
+    <span class="moves">
+        ХОДЫ: <b id="moveCount">0</b>
+    </span>
+
+</div>
+        </section>
+
+        <!-- ОКНО ЗАВЕРШЕНИЯ УРОВНЯ -->
+
+        <div class="modal" id="modal">
+
+            <div class="modal-card">
+
+                <div class="eyebrow" id="modalEyebrow">
+                    LEVEL COMPLETE
+                </div>
+
+                <h2 id="modalTitle">
+                    Отлично!
+                </h2>
+
+                <p id="modalText">
+                    Все блоки нашли свои выходы.
+                </p>
+
+                <div class="modal-actions">
+
+                    <button class="primary" id="modalNext">
+                        СЛЕДУЮЩИЙ УРОВЕНЬ ↗
+                    </button>
+
+                    <button class="secondary" id="modalHome">
+                        В ГЛАВНОЕ МЕНЮ
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ЦВЕТА */
+
+        const COLORS = {
+            coral: '#f17b50',
+            teal: '#53b9a5',
+            yellow: '#f3c75e',
+            blue: '#6c9ed6',
+            pink: '#d98eb1',
+            green: '#83b77c',
+            violet: '#9b83d5',
+            cyan: '#64a9c8',
+            lime: '#a2b85c',
+            red: '#d76b75',
+            orange: '#e69a45',
+            purple: '#ad78c9'
+        };
+
+
+        /* ДАННЫЕ УРОВНЕЙ */
+
+        const LEVELS = [
+
+            {
+                name: 'Первый шаг',
+                hint: 'Перетащи оранжевый блок к оранжевому выходу.',
+                blocks: [
+                    ['coral', 2, 2, 1, 1]
+                ],
+                gates: [
+                    ['coral', 'right', 2]
+                ]
+            },
+
+            {
+                name: 'Два направления',
+                hint: 'Каждый блок должен найти выход своего цвета.',
+                blocks: [
+                    ['teal', 1, 1, 1, 1],
+                    ['coral', 3, 3, 1, 1]
+                ],
+                gates: [
+                    ['teal', 'left', 1],
+                    ['coral', 'right', 3]
+                ]
+            },
+
+            {
+                name: 'Встречный путь',
+                hint: 'Освободи путь для обоих блоков.',
+                blocks: [
+                    ['yellow', 1, 2, 1, 1],
+                    ['blue', 3, 3, 1, 1]
+                ],
+                gates: [
+                    ['yellow', 'top', 1],
+                    ['blue', 'bottom', 3]
+                ]
+            },
+
+            {
+                name: 'Узкий проход',
+                hint: 'Большой блок занимает две клетки.',
+                blocks: [
+                    ['coral', 1, 2, 2, 1],
+                    ['teal', 4, 4, 1, 1]
+                ],
+                gates: [
+                    ['coral', 'right', 2],
+                    ['teal', 'bottom', 4]
+                ]
+            },
+
+            {
+                name: 'Перекрёсток',
+                hint: 'Выбирай последовательность выхода.',
+                blocks: [
+                    ['blue', 0, 1, 1, 1],
+                    ['yellow', 3, 2, 1, 1],
+                    ['pink', 4, 4, 1, 1]
+                ],
+                gates: [
+                    ['blue', 'left', 1],
+                    ['yellow', 'top', 3],
+                    ['pink', 'bottom', 4]
+                ]
+            },
+
+            {
+                name: 'Длинный маршрут',
+                hint: 'Длинные блоки требуют больше пространства.',
+                blocks: [
+                    ['teal', 1, 1, 2, 1],
+                    ['coral', 3, 3, 1, 2]
+                ],
+                gates: [
+                    ['teal', 'right', 1],
+                    ['coral', 'bottom', 3]
+                ]
+            },
+
+            {
+                name: 'Три цвета',
+                hint: 'Не заблокируй выход соседнему блоку.',
+                blocks: [
+                    ['yellow', 0, 0, 1, 1],
+                    ['blue', 2, 2, 1, 1],
+                    ['coral', 4, 4, 1, 1]
+                ],
+                gates: [
+                    ['yellow', 'left', 0],
+                    ['blue', 'right', 2],
+                    ['coral', 'bottom', 4]
+                ]
+            },
+
+            {
+                name: 'Крупный объект',
+                hint: 'Квадратный блок занимает четыре клетки.',
+                blocks: [
+                    ['pink', 1, 1, 2, 2],
+                    ['teal', 4, 4, 1, 1]
+                ],
+                gates: [
+                    ['pink', 'right', 1],
+                    ['teal', 'bottom', 4]
+                ]
+            },
+
+            {
+                name: 'Сложный выбор',
+                hint: 'Найди порядок, который не перекроет маршруты.',
+                blocks: [
+                    ['coral', 0, 2, 1, 1],
+                    ['teal', 2, 0, 1, 1],
+                    ['yellow', 4, 4, 1, 1],
+                    ['blue', 3, 2, 1, 1]
+                ],
+                gates: [
+                    ['coral', 'left', 2],
+                    ['teal', 'top', 2],
+                    ['yellow', 'bottom', 4],
+                    ['blue', 'right', 2]
+                ]
+            },
+
+            {
+                name: 'Финальный сдвиг',
+                hint: 'Используй свободное пространство с умом.',
+                blocks: [
+                    ['green', 0, 0, 1, 2],
+                    ['coral', 2, 2, 2, 1],
+                    ['blue', 4, 4, 1, 1],
+                    ['yellow', 1, 4, 1, 1]
+                ],
+                gates: [
+                    ['green', 'left', 0],
+                    ['coral', 'right', 2],
+                    ['blue', 'bottom', 4],
+                    ['yellow', 'bottom', 1]
+                ]
+            }
+
+        ];
+
+
+
+        /* ГЕНЕРАТОР БЕСКОНЕЧНЫХ УРОВНЕЙ */
+
+        const generatedLevels = {};
+
+        function generateLevel(levelNumber) {
+            const size =
+                levelNumber >= 36 ? 8 :
+                levelNumber >= 21 ? 7 : 6;
+            const colors = Object.keys(COLORS);
+
+            
+            const desiredCount = Math.min(
+                5 + Math.floor((levelNumber - 10) / 7),
+                14
+            );
+
+            const scrambleSteps = Math.min(
+                    20 + (levelNumber - 11) * 3,
+                    180
+                );
+
+            function randomItem(array) {
+                return array[Math.floor(Math.random() * array.length)];
+            }
+
+            function shuffle(array) {
+                return [...array].sort(() => Math.random() - 0.5);
+            }
+
+            function isFree(x, y, w, h, list, ignore, obstacles = []) {
+
+    if (
+        x < 0 ||
+        y < 0 ||
+        x + w > size ||
+        y + h > size
+    ) {
+        return false;
+    }
+
+    const overlapsBlock = list.some(block => {
+
+        if (block.id === ignore) return false;
+
+        return (
+            x < block.x + block.w &&
+            x + w > block.x &&
+            y < block.y + block.h &&
+            y + h > block.y
+        );
+
+    });
+
+    if (overlapsBlock) return false;
+
+    return !obstacles.some(obstacle => (
+        x < obstacle.x + 1 &&
+        x + w > obstacle.x &&
+        y < obstacle.y + 1 &&
+        y + h > obstacle.y
+    ));
+
+}
+
+function canReachGate(block, allBlocks, gate, obstacles) {
+
+    const queue = [{ x: block.x, y: block.y }];
+    const visited = new Set([`${block.x},${block.y}`]);
+
+    const side = gate[1];
+    const pos = gate[2];
+
+    function reached(x, y) {
+        if (side === 'left') {
+            return x === 0 &&
+                y >= pos &&
+                y + block.h <= pos + block.h;
+        }
+
+        if (side === 'right') {
+            return x + block.w === size &&
+                y >= pos &&
+                y + block.h <= pos + block.h;
+        }
+
+        if (side === 'top') {
+            return y === 0 &&
+                x >= pos &&
+                x + block.w <= pos + block.w;
+        }
+
+        return y + block.h === size &&
+            x >= pos &&
+            x + block.w <= pos + block.w;
+    }
+
+    while (queue.length) {
+
+        const current = queue.shift();
+
+        if (reached(current.x, current.y)) {
+            return true;
+        }
+
+        for (const [dx, dy] of [
+            [1, 0], [-1, 0], [0, 1], [0, -1]
+        ]) {
+
+            const x = current.x + dx;
+            const y = current.y + dy;
+            const key = `${x},${y}`;
+
+            if (visited.has(key)) continue;
+
+            if (!isFree(
+                x, y,
+                block.w, block.h,
+                allBlocks,
+                block.id,
+                obstacles
+            )) continue;
+
+            visited.add(key);
+            queue.push({ x, y });
+        }
+    }
+
+    return false;
+}
+
+function canReachSwitch(block, allBlocks, target, obstacles) {
+
+    const queue = [{ x: block.x, y: block.y }];
+    const visited = new Set([`${block.x},${block.y}`]);
+
+    while (queue.length) {
+
+        const current = queue.shift();
+
+        if (
+            target.x >= current.x &&
+            target.x < current.x + block.w &&
+            target.y >= current.y &&
+            target.y < current.y + block.h
+        ) {
+            return true;
+        }
+
+        for (const [dx, dy] of [
+            [1, 0], [-1, 0], [0, 1], [0, -1]
+        ]) {
+
+            const x = current.x + dx;
+            const y = current.y + dy;
+            const key = `${x},${y}`;
+
+            if (visited.has(key)) continue;
+
+            if (!isFree(
+                x, y,
+                block.w, block.h,
+                allBlocks,
+                block.id,
+                obstacles
+            )) continue;
+
+            visited.add(key);
+            queue.push({ x, y });
+        }
+    }
+
+    return false;
+}
+
+function needsBlockMovedForSwitch(allBlocks, target, obstacles) {
+
+    const alreadyReachable = allBlocks.some(block =>
+        canReachSwitch(block, allBlocks, target, obstacles)
+    );
+
+    if (alreadyReachable) return false;
+
+    const directions = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1]
+    ];
+
+    for (const blocker of allBlocks) {
+
+        for (const [dx, dy] of directions) {
+
+            const movedBlocks = allBlocks.map(block => ({ ...block }));
+            const movedBlock = movedBlocks.find(
+                block => block.id === blocker.id
+            );
+
+            const nextX = movedBlock.x + dx;
+            const nextY = movedBlock.y + dy;
+
+            if (!isFree(
+                nextX,
+                nextY,
+                movedBlock.w,
+                movedBlock.h,
+                movedBlocks,
+                movedBlock.id,
+                obstacles
+            )) continue;
+
+            movedBlock.x = nextX;
+            movedBlock.y = nextY;
+
+            if (movedBlocks.some(block =>
+                canReachSwitch(block, movedBlocks, target, obstacles)
+            )) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+            // Создаём заведомо решённую расстановку
+
+            for (
+                let count = desiredCount;
+                count >= 2;
+                count--
+            ) {
+
+                for (let attempt = 0; attempt < 2500; attempt++) {
+
+                    const solvedBlocks = [];
+                    const gates = [];
+                    const availableColors = shuffle(colors);
+
+                    let success = true;
+
+                    for (let i = 0; i < count; i++) {
+
+                        const color = i < availableColors.length
+                            ? availableColors[i]
+                            : randomItem(colors);
+
+                        
+                        let shapes;
+
+                        if (levelNumber >= 100) {
+                            shapes = [
+                                [1, 1],
+                                [1, 2],
+                                [2, 1],
+                                [2, 2],
+                                [1, 3],
+                                [3, 1],
+                                [2, 3],
+                                [3, 2],
+                                [3, 3],
+                                [1, 4],
+                                [4, 1]
+                            ];
+                        } else if (levelNumber >= 48) {
+                            shapes = [
+                                [1, 1],
+                                [1, 2],
+                                [2, 1],
+                                [2, 2],
+                                [1, 3],
+                                [3, 1],
+                                [2, 3],
+                                [3, 2]
+                            ];
+                        } else {
+                            shapes = [
+                                [1, 1],
+                                [1, 2],
+                                [2, 1],
+                                [2, 2],
+                                [1, 3],
+                                [3, 1]
+                            ];
+                        }
+
+                        const shape = randomItem(shapes);
+
+                        const w = shape[0];
+                        const h = shape[1];
+
+                        const side = randomItem([
+                            'left',
+                            'right',
+                            'top',
+                            'bottom'
+                        ]);
+
+                        let x;
+                        let y;
+
+                        if (side === 'left') {
+                            x = 0;
+                            y = Math.floor(Math.random() * (size - h + 1));
+                        } else if (side === 'right') {
+                            x = size - w;
+                            y = Math.floor(Math.random() * (size - h + 1));
+                        } else if (side === 'top') {
+                            x = Math.floor(Math.random() * (size - w + 1));
+                            y = 0;
+                        } else {
+                            x = Math.floor(Math.random() * (size - w + 1));
+                                y = size - h;
+                        }
+
+                        if (!isFree(x, y, w, h, solvedBlocks, -1)) {
+                            success = false;
+                            break;
+                        }
+
+                        solvedBlocks.push({
+                            id: i,
+                            color,
+                            x,
+                            y,
+                            w,
+                            h
+                        });
+
+                        gates.push([
+                            color,
+                            side,
+                            side === 'left' || side === 'right' ? y : x,
+                            i
+                        ]);
+                        
+                    }
+
+                    if (!success) continue;
+
+          const occupiedArea = solvedBlocks.reduce(
+    (total, block) => total + block.w * block.h,
+    0
+);
+
+const uniqueShapes = new Set(
+    solvedBlocks.map(block => `${block.w}x${block.h}`)
+).size;
+
+const requiredArea =
+    levelNumber >= 170 ? 0.38 :
+    levelNumber >= 120 ? 0.35 :
+    levelNumber >= 100 ? 0.35 :
+    levelNumber >= 48 ? 0.30 :
+    0.20;
+
+if (
+    occupiedArea < size * size * requiredArea ||
+    uniqueShapes < Math.min(4, count)
+) {
+    continue;
+}
+
+if (levelNumber >= 30) {
+
+    const gateSides = new Set(
+        gates.map(gate => gate[1])
+    ).size;
+
+    const requiredGateSides =
+        levelNumber >= 60 ? 4 : 3;
+
+    if (gateSides < requiredGateSides) {
+        continue;
+    }
+}
+
+const obstacleCount =
+    levelNumber >= 60 ? 5 :
+    levelNumber >= 54 ? 4 :
+    levelNumber >= 48 ? 3 :
+    levelNumber >= 42 ? 2 :
+    levelNumber >= 36 ? 1 : 0;
+
+
+
+const obstacles = [];
+
+for (let i = 0; i < obstacleCount; i++) {
+
+    const shapes = [
+        [{ x: 0, y: 0 }],
+        [{ x: 0, y: 0 }, { x: 1, y: 0 }],
+        [{ x: 0, y: 0 }, { x: 0, y: 1 }]
+    ];
+
+    if (levelNumber >= 48) {
+        shapes.push(
+            [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }],
+            [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }],
+            [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }],
+            [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }]
+        );
+    }
+
+if (levelNumber >= 60) {
+    shapes.push(
+        [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 1 }],
+        [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }, { x: 2, y: 1 }],
+        [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0, y: 2 }, { x: 1, y: 1 }],
+        [{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }, { x: 0, y: 1 }],
+        [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }],
+        [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0, y: 2 }]
+    );
+}
+
+    for (let attempt = 0; attempt < 100; attempt++) {
+
+        const shape = randomItem(shapes);
+
+        const maxX = Math.max(...shape.map(cell => cell.x));
+        const maxY = Math.max(...shape.map(cell => cell.y));
+
+        const x = Math.floor(Math.random() * (size - maxX));
+        const y = Math.floor(Math.random() * (size - maxY));
+
+        const cells = shape.map(cell => ({
+            x: x + cell.x,
+            y: y + cell.y
+        }));
+
+        const canPlace = cells.every(cell =>
+            isFree(
+                cell.x,
+                cell.y,
+                1,
+                1,
+                solvedBlocks,
+                -1,
+                obstacles
+            )
+        );
+
+        if (canPlace) {
+            obstacles.push(...cells);
+            break;
+        }
+
+    }
+
+}
+
+// Полные перегородки с одним узким проходом
+if (levelNumber >= 130) {
+
+    const barrierOptions = [];
+
+    // Вертикальные перегородки
+    for (let x = 2; x <= 5; x++) {
+        for (let gap = 1; gap < size - 1; gap++) {
+
+            const cells = [];
+
+            for (let y = 0; y < size; y++) {
+                if (y !== gap) {
+                    cells.push({ x, y });
+                }
+            }
+
+            barrierOptions.push(cells);
+        }
+    }
+
+    // Горизонтальные перегородки
+    for (let y = 2; y <= 5; y++) {
+        for (let gap = 1; gap < size - 1; gap++) {
+
+            const cells = [];
+
+            for (let x = 0; x < size; x++) {
+                if (x !== gap) {
+                    cells.push({ x, y });
+                }
+            }
+
+            barrierOptions.push(cells);
+        }
+    }
+
+    for (const barrier of shuffle(barrierOptions)) {
+
+        const canPlaceBarrier = barrier.every(cell =>
+            isFree(
+                cell.x,
+                cell.y,
+                1,
+                1,
+                solvedBlocks,
+                -1,
+                obstacles
+            )
+        );
+
+        if (!canPlaceBarrier) continue;
+
+        obstacles.push(
+            ...barrier.map(cell => ({
+                ...cell,
+                barrier: true
+            }))
+        );
+
+        break;
+    }
+}
+
+
+// Неровные края поля: разные вырезы на каждом уровне
+if (levelNumber >= 120) {
+
+    const edgePatterns = [
+        [{x:0,y:0}, {x:1,y:0}, {x:0,y:1}],
+        [{x:7,y:0}, {x:6,y:0}, {x:7,y:1}],
+        [{x:0,y:7}, {x:1,y:7}, {x:0,y:6}],
+        [{x:7,y:7}, {x:6,y:7}, {x:7,y:6}],
+        [{x:0,y:3}, {x:0,y:4}, {x:1,y:4}],
+        [{x:7,y:3}, {x:7,y:4}, {x:6,y:3}],
+        [{x:3,y:0}, {x:4,y:0}, {x:4,y:1}],
+        [{x:3,y:7}, {x:4,y:7}, {x:3,y:6}]
+    ];
+
+    const pattern = edgePatterns[
+        (levelNumber - 120) % edgePatterns.length
+    ];
+
+    pattern.forEach(cell => {
+
+        const blockedByGate = gates.some(gate => {
+            const source = solvedBlocks[gate[3]];
+            if (!source) return false;
+
+            if (gate[1] === 'top' && cell.y === 0) {
+                return cell.x >= gate[2] &&
+                    cell.x < gate[2] + source.w;
+            }
+
+            if (gate[1] === 'bottom' && cell.y === size - 1) {
+                return cell.x >= gate[2] &&
+                    cell.x < gate[2] + source.w;
+            }
+
+            if (gate[1] === 'left' && cell.x === 0) {
+                return cell.y >= gate[2] &&
+                    cell.y < gate[2] + source.h;
+            }
+
+            if (gate[1] === 'right' && cell.x === size - 1) {
+                return cell.y >= gate[2] &&
+                    cell.y < gate[2] + source.h;
+            }
+
+            return false;
+        });
+
+        if (
+            !blockedByGate &&
+            isFree(cell.x, cell.y, 1, 1, solvedBlocks, -1, obstacles)
+        ) {
+            obstacles.push({
+            ...cell,
+            cutout: true
+        });
+        }
+
+    });
+}
+
+                    // Перемешиваем блоки, создавая плотные скопления
+// и стараясь перекрывать свободные проходы.
+
+const mixedBlocks = solvedBlocks.map(block => ({
+    ...block
+}));
+
+const formationMode = randomItem([
+    'compact',
+    'edge',
+    'corridor',
+    'center'
+]);
+
+const lastPositions = new Map();
+
+for (let step = 0; step < scrambleSteps; step++) {
+
+    const candidates = [];
+
+    mixedBlocks.forEach(block => {
+
+        const directions = [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1]
+        ];
+
+        directions.forEach(([dx, dy]) => {
+
+            const nextX = block.x + dx;
+            const nextY = block.y + dy;
+
+            if (!isFree(
+                nextX,
+                nextY,
+                block.w,
+                block.h,
+                mixedBlocks,
+                block.id,
+                obstacles
+            )) return;
+
+            const previous = lastPositions.get(block.id);
+
+            if (
+                previous &&
+                nextX === previous.x &&
+                nextY === previous.y
+            ) return;
+
+            const currentCenterDistance =
+                Math.abs(block.x - (size - block.w) / 2) +
+                Math.abs(block.y - (size - block.h) / 2);
+
+            const nextCenterDistance =
+                Math.abs(nextX - (size - block.w) / 2) +
+                Math.abs(nextY - (size - block.h) / 2);
+
+            let nearbyBlocks = 0;
+
+            mixedBlocks.forEach(other => {
+
+                if (other.id === block.id) return;
+
+                const gapX = Math.max(
+                    0,
+                    other.x - (nextX + block.w),
+                    nextX - (other.x + other.w)
+                );
+
+                const gapY = Math.max(
+                    0,
+                    other.y - (nextY + block.h),
+                    nextY - (other.y + other.h)
+                );
+
+                const distance = gapX + gapY;
+
+                if (distance <= 1) {
+                    nearbyBlocks += 2;
+                } else if (distance <= 2) {
+                    nearbyBlocks += 1;
+                }
+            });
+
+            const currentEdgeDistance = Math.min(
+    block.x,
+    block.y,
+    size - (block.x + block.w),
+    size - (block.y + block.h)
+);
+
+const nextEdgeDistance = Math.min(
+    nextX,
+    nextY,
+    size - (nextX + block.w),
+    size - (nextY + block.h)
+);
+
+let narrowPassages = 0;
+
+mixedBlocks.forEach(other => {
+
+    if (other.id === block.id) return;
+
+    const gapX = Math.max(
+        0,
+        other.x - (nextX + block.w),
+        nextX - (other.x + other.w)
+    );
+
+    const gapY = Math.max(
+        0,
+        other.y - (nextY + block.h),
+        nextY - (other.y + other.h)
+    );
+
+    const overlapX = Math.max(
+        0,
+        Math.min(nextX + block.w, other.x + other.w) -
+        Math.max(nextX, other.x)
+    );
+
+    const overlapY = Math.max(
+        0,
+        Math.min(nextY + block.h, other.y + other.h) -
+        Math.max(nextY, other.y)
+    );
+
+    if (gapX === 1 && overlapY > 0) {
+        narrowPassages += overlapY;
+    }
+
+    if (gapY === 1 && overlapX > 0) {
+        narrowPassages += overlapX;
+    }
+});
+
+let formationScore = 0;
+
+if (formationMode === 'compact') {
+    formationScore =
+        nearbyBlocks * 2 +
+        (currentCenterDistance - nextCenterDistance) * 1.5;
+}
+
+if (formationMode === 'edge') {
+    formationScore =
+        (currentEdgeDistance - nextEdgeDistance) * 3 +
+        nearbyBlocks;
+}
+
+if (formationMode === 'corridor') {
+    formationScore =
+        nearbyBlocks * 1.5 +
+        narrowPassages * 3;
+}
+
+if (formationMode === 'center') {
+    formationScore =
+        (currentCenterDistance - nextCenterDistance) * 3 +
+        nearbyBlocks * 0.5;
+}
+
+const score = formationScore + Math.random();
+
+            candidates.push({
+                block,
+                nextX,
+                nextY,
+                score
+            });
+
+        });
+
+    });
+
+    if (candidates.length === 0) break;
+
+    candidates.sort((a, b) => b.score - a.score);
+
+    const best = candidates[0];
+
+    lastPositions.set(best.block.id, {
+        x: best.block.x,
+        y: best.block.y
+    });
+
+    best.block.x = best.nextX;
+    best.block.y = best.nextY;
+}
+
+             // Проверяем сложность перемешивания
+
+const displacedBlocks = mixedBlocks.filter((block, index) => {
+    return (
+        block.x !== solvedBlocks[index].x ||
+        block.y !== solvedBlocks[index].y
+    );
+}).length;
+
+const totalDistance = mixedBlocks.reduce((total, block, index) => {
+    return total +
+        Math.abs(block.x - solvedBlocks[index].x) +
+        Math.abs(block.y - solvedBlocks[index].y);
+}, 0);
+
+// Не допускаем блоки, которые уже могут выйти
+
+const blocksAtExit = mixedBlocks.filter(block => {
+
+    const gate = gates.find(item => item[3] === block.id);
+    if (!gate) return false;
+
+    const side = gate[1];
+    const pos = gate[2];
+
+    if (side === 'left') {
+        return block.x === 0 &&
+            block.y >= pos &&
+            block.y + block.h <= pos + block.h;
+    }
+
+    if (side === 'right') {
+        return block.x + block.w === size &&
+            block.y >= pos &&
+            block.y + block.h <= pos + block.h;
+    }
+
+    if (side === 'top') {
+        return block.y === 0 &&
+            block.x >= pos &&
+            block.x + block.w <= pos + block.w;
+    }
+
+    return block.y + block.h === size &&
+        block.x >= pos &&
+        block.x + block.w <= pos + block.w;
+}).length;
+
+// Сначала отсекаем слишком простые расстановки
+
+if (
+    displacedBlocks < Math.ceil(count * 0.4) ||
+    totalDistance < count ||
+    blocksAtExit > Math.floor(count * 0.5)
+) {
+    continue;
+}
+
+// Строим цепочки блокировок:
+// следующий блок перекрывает путь предыдущему.
+
+let chainTarget = null;
+
+for (const candidate of shuffle(mixedBlocks)) {
+
+    const candidateGate = gates.find(
+        item => item[3] === candidate.id
+    );
+
+    if (
+        candidateGate &&
+        canReachGate(candidate, mixedBlocks, candidateGate, obstacles)
+    ) {
+        chainTarget = candidate;
+        break;
+    }
+}
+
+for (
+    let chainStep = 0;
+    chainStep < Math.min(levelNumber >= 200 ? 5 : 3, count - 1) && chainTarget;
+    chainStep++
+) {
+
+    const targetGate = gates.find(
+        item => item[3] === chainTarget.id
+    );
+
+    if (!targetGate) break;
+
+    let placed = false;
+
+const blockerCandidates = shuffle(
+    mixedBlocks.filter(item => item.id !== chainTarget.id)
+);
+
+for (
+    let trial = 0;
+    trial < (levelNumber >= 200 ? 28 : 16) && !placed;
+    trial++
+) {
+
+        const blocker = blockerCandidates[trial % blockerCandidates.length];
+
+        if (!blocker) break;
+
+        const blockerGate = gates.find(
+            item => item[3] === blocker.id
+        );
+
+        if (
+            !blockerGate ||
+            !canReachGate(blocker, mixedBlocks, blockerGate, obstacles)
+        ) continue;
+
+        const directions = shuffle([
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1]
+        ]);
+
+        for (const [dx, dy] of directions) {
+
+            const nextX = blocker.x + dx;
+            const nextY = blocker.y + dy;
+
+            if (!isFree(
+                nextX,
+                nextY,
+                blocker.w,
+                blocker.h,
+                mixedBlocks,
+                blocker.id,
+                obstacles
+            )) continue;
+
+            const solved = solvedBlocks.find(
+                item => item.id === blocker.id
+            );
+
+            const oldDistance =
+                Math.abs(blocker.x - solved.x) +
+                Math.abs(blocker.y - solved.y);
+
+            const newDistance =
+                Math.abs(nextX - solved.x) +
+                Math.abs(nextY - solved.y);
+
+            if (newDistance < oldDistance) continue;
+
+            const oldX = blocker.x;
+const oldY = blocker.y;
+
+const previouslyBlockedOthers = new Set(
+    mixedBlocks
+        .filter(other =>
+            other.id !== blocker.id &&
+            other.id !== chainTarget.id
+        )
+        .filter(other => {
+            const otherGate = gates.find(
+                gate => gate[3] === other.id
+            );
+            return otherGate &&
+                !canReachGate(other, mixedBlocks, otherGate, obstacles);
+        })
+        .map(other => other.id)
+);
+
+blocker.x = nextX;
+            blocker.y = nextY;
+
+            const targetBlocked = !canReachGate(
+                chainTarget,
+                mixedBlocks,
+                targetGate,
+                obstacles
+            );
+
+            const blockerCanEscape = canReachGate(
+                blocker,
+                mixedBlocks,
+                blockerGate,
+                obstacles
+            );
+            
+            const createsExtraBlock = levelNumber >= 200 &&
+    mixedBlocks.some(other => {
+        if (
+            other.id === blocker.id ||
+            other.id === chainTarget.id ||
+            previouslyBlockedOthers.has(other.id)
+        ) return false;
+
+        const otherGate = gates.find(
+            gate => gate[3] === other.id
+        );
+
+        return otherGate &&
+            !canReachGate(
+                other,
+                mixedBlocks,
+                otherGate,
+                obstacles
+            );
+    });
+
+if (
+    targetBlocked &&
+    blockerCanEscape &&
+    (levelNumber < 200 || createsExtraBlock)
+) {
+    chainTarget = blocker;
+    placed = true;
+    break;
+}
+
+blocker.x = oldX;
+blocker.y = oldY;
+        }
+    }
+
+    if (!placed) break;
+}
+
+// Перепроверяем количество блоков у выходов
+
+const finalBlocksAtExit = mixedBlocks.filter(block => {
+
+    const gate = gates.find(item => item[3] === block.id);
+    if (!gate) return false;
+
+    const side = gate[1];
+    const pos = gate[2];
+
+    if (side === 'left') {
+        return block.x === 0 &&
+            block.y >= pos &&
+            block.y + block.h <= pos + block.h;
+    }
+
+    if (side === 'right') {
+        return block.x + block.w === size &&
+            block.y >= pos &&
+            block.y + block.h <= pos + block.h;
+    }
+
+    if (side === 'top') {
+        return block.y === 0 &&
+            block.x >= pos &&
+            block.x + block.w <= pos + block.w;
+    }
+
+    return block.y + block.h === size &&
+        block.x >= pos &&
+        block.x + block.w <= pos + block.w;
+}).length;
+
+if (finalBlocksAtExit > Math.floor(count * 0.5)) {
+    continue;
+}
+
+// Проверяем итоговую сложность
+
+let blockedPaths = 0;
+
+mixedBlocks.forEach(block => {
+
+    const gate = gates.find(item => item[3] === block.id);
+    if (!gate) return;
+
+    if (!canReachGate(block, mixedBlocks, gate, obstacles)) {
+        blockedPaths++;
+    }
+});
+
+const requiredBlockedPaths =
+    levelNumber >= 220 ? Math.ceil(count * 0.65) :
+    levelNumber >= 170 ? Math.ceil(count * 0.55) :
+    levelNumber >= 120 ? Math.ceil(count * 0.65) :
+    levelNumber >= 60 ? Math.ceil(count * 0.55) :
+    levelNumber >= 30 ? Math.ceil(count * 0.45) :
+    0;
+
+if (blockedPaths < requiredBlockedPaths) {
+    continue;
+}
+
+
+let movingObstacle = null;
+
+let switchCell = null;
+let lockedGateColor = null;
+
+let switchCells = [];
+let lockedGateColors = [];
+
+if (levelNumber >= 150) {
+
+    const freeCells = [];
+
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+
+            const occupiedByBlock = mixedBlocks.some(block =>
+                x >= block.x &&
+                x < block.x + block.w &&
+                y >= block.y &&
+                y < block.y + block.h
+            );
+
+            const occupiedByObstacle = obstacles.some(obstacle =>
+                obstacle.x === x &&
+                obstacle.y === y
+            );
+
+            if (!occupiedByBlock && !occupiedByObstacle) {
+                freeCells.push({ x, y });
+            }
+        }
+    }
+
+    
+        const switchCount = levelNumber >= 170 ? 2 : 1;
+    const availableColors = [...new Set(gates.map(gate => gate[0]))];
+
+        if (levelNumber >= 170 && attempt % 3 === 0) {
+
+        const firstCandidates = freeCells.filter(cell =>
+            mixedBlocks.some(block =>
+                canReachSwitch(block, mixedBlocks, cell, obstacles)
+            )
+        );
+
+        if (firstCandidates.length === 0) continue;
+
+        const firstCell = randomItem(firstCandidates);
+        switchCells.push(firstCell);
+
+        const secondCandidates = freeCells.filter(cell =>
+            cell.x !== firstCell.x ||
+            cell.y !== firstCell.y
+        ).filter(cell =>
+            !mixedBlocks.some(block =>
+                canReachSwitch(block, mixedBlocks, cell, obstacles)
+            ) &&
+            needsBlockMovedForSwitch(mixedBlocks, cell, obstacles)
+        );
+
+        if (secondCandidates.length === 0) continue;
+
+        switchCells.push(randomItem(secondCandidates));
+
+        lockedGateColors.push(
+            availableColors.splice(
+                Math.floor(Math.random() * availableColors.length), 1
+            )[0]
+        );
+
+        lockedGateColors.push(randomItem(availableColors));
+
+    } else {
+
+        const switchCandidates = levelNumber >= 170
+            ? freeCells.filter(cell =>
+                mixedBlocks.some(block =>
+                    canReachSwitch(block, mixedBlocks, cell, obstacles)
+                )
+            )
+            : freeCells;
+
+        for (let i = 0; i < switchCount; i++) {
+
+            if (
+                switchCandidates.length === 0 ||
+                availableColors.length === 0
+            ) {
+                break;
+            }
+
+            const cellIndex = Math.floor(Math.random() * switchCandidates.length);
+            switchCells.push(switchCandidates.splice(cellIndex, 1)[0]);
+
+            const colorIndex = Math.floor(Math.random() * availableColors.length);
+            lockedGateColors.push(availableColors.splice(colorIndex, 1)[0]);
+        }
+    }
+    switchCell = switchCells[0] || null;
+    lockedGateColor = lockedGateColors[0] || null;
+}
+
+return {
+    name: 'Новый маршрут',
+    size,
+    hint: switchCell
+        ? 'Найди переключатель и открой закрытый выход.'
+        : 'Найди путь для каждого блока к выходу своего цвета.',
+    blocks: mixedBlocks.map(block => [
+        block.color,
+        block.x,
+        block.y,
+        block.w,
+        block.h
+    ]),
+    obstacles,
+    movingObstacle,
+    gates,
+    switchCell,
+    lockedGateColor,
+    switchCells,
+    lockedGateColors
+};
+                }
+
+            }
+
+   // Запасной вариант: гарантированно проходимый уровень
+
+return {
+    name: 'Запасной маршрут',
+    size,
+    hint: 'Найди путь для каждого блока к выходу своего цвета.',
+    blocks: [
+        ['coral', 1, 0, 1, 1],
+        ['teal', size - 2, size - 1, 1, 1]
+    ],
+    gates: [
+        ['coral', 'left', 0],
+        ['teal', 'right', size - 1]
+    ]
+};
+        }
+
+
+        /* ПЕРЕМЕННЫЕ */
+
+        const $ = id => document.getElementById(id);
+
+        let unlocked = Math.max(
+            1,
+            Number(localStorage.getItem('gateShiftUnlocked') || 1)
+        );
+
+        let level = 1;
+        let boardSize = 6;
+        let blocks = [];
+        let gates = [];
+        let obstacles = [];
+        let movingObstaclePath = null;
+        let movingObstaclePosition = 0;
+        let switchCell = null;
+        let lockedGateColor = null;
+        let switchActivated = false;
+        
+        let switchCells = [];
+        let lockedGateColors = [];
+        let activatedSwitches = [];
+        let moves = 0;
+        let drag = null;
+        let timerInterval = null;
+let timerEndAt = 0;
+let timeLeft = 0;
+
+function getLevelTime(blockCount) {
+
+    const baseTime = 165 + blockCount * 10;
+    const difficulty = Math.max(0, level - 1) * 1.3;
+
+    return Math.max(
+        100,
+        Math.round(baseTime - difficulty)
+    );
+}
+
+function stopTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function updateTimer() {
+
+    timeLeft = Math.max(
+        0,
+        Math.ceil((timerEndAt - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    $('timerValue').textContent =
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0');
+        
+        $('timer').classList.toggle(
+            'timer-warning',
+            timeLeft <= 30 && timeLeft > 0
+        );
+
+    if (timeLeft <= 0) {
+        stopTimer();
+        failLevel();
+    }
+}
+
+function startTimer() {
+
+    stopTimer();
+
+    timeLeft = getLevelTime(blocks.length);
+    timerEndAt = Date.now() + timeLeft * 1000;
+
+    updateTimer();
+
+    timerInterval = setInterval(updateTimer, 250);
+}
+
+let levelFailed = false;
+
+function failLevel() {
+
+    if (levelFailed) return;
+
+    levelFailed = true;
+    stopTimer();
+
+    $('modalEyebrow').textContent =
+        'TIME IS UP';
+
+    $('modalTitle').textContent =
+        'Время вышло!';
+
+    $('modalText').textContent =
+        'Не успел вывести все блоки. Попробуй ещё раз!';
+
+    $('modalNext').textContent =
+        'ПОПРОБОВАТЬ СНОВА ↻';
+
+    $('modal').classList.add('show');
+}
+
+        /* ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ */
+
+        function show(id) {
+
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            $(id).classList.add('active');
+            $('modal').classList.remove('show');
+
+        }
+
+
+        function updateAchievements(completed) {
+
+    let savedAchievements = [];
+
+    try {
+        savedAchievements = JSON.parse(
+            localStorage.getItem('gateShiftAchievements') || '[]'
+        );
+    } catch (error) {
+        savedAchievements = [];
+    }
+
+    const milestones = [1, 10, 25, 50, 100, 200];
+    let changed = false;
+
+    milestones.forEach(milestone => {
+
+        if (
+            completed >= milestone &&
+            !savedAchievements.includes(milestone)
+        ) {
+            savedAchievements.push(milestone);
+            changed = true;
+        }
+
+        const card = $('achievement' + milestone);
+
+        if (card) {
+            const isUnlocked =
+                savedAchievements.includes(milestone);
+
+            card.classList.toggle('locked', !isUnlocked);
+            card.classList.toggle('unlocked', isUnlocked);
+        }
+
+    });
+
+    if (changed) {
+        localStorage.setItem(
+            'gateShiftAchievements',
+            JSON.stringify(savedAchievements)
+        );
+    }
+
+}
+
+
+function updateHome() {
+
+    const completed = Math.max(0, unlocked - 1);
+
+    $('homeProgress').textContent =
+        'ПРОЙДЕНО: ' + completed;
+
+    $('statsCompleted').textContent = completed;
+
+    $('statsNextLevel').textContent = unlocked;
+
+    updateAchievements(completed);
+
+}
+        
+        
+
+
+function getLevelData(number) {
+
+    // Тестовый сложный уровень 117
+    if (number === 117) {
+        return {
+            name: 'Перекрёсток',
+            size: 8,
+            hint: 'Не спеши. Освобождай проходы в правильном порядке.',
+
+            blocks: [
+                ['coral', 4, 0, 3, 2],
+                ['teal', 1, 2, 2, 3],
+                ['yellow', 1, 6, 3, 2],
+                ['blue', 4, 6, 2, 2],
+                ['pink', 3, 3, 1, 3],
+                ['green', 1, 0, 3, 1],
+                ['violet', 6, 4, 2, 3],
+                ['cyan', 5, 2, 3, 2],
+                ['lime', 4, 4, 2, 2],
+                ['red', 0, 5, 1, 2]
+            ],
+
+            obstacles: [],
+
+            gates: [
+                ['coral', 'right', 0],
+                ['teal', 'left', 2],
+                ['yellow', 'left', 6],
+                ['blue', 'right', 6],
+                ['pink', 'left', 3],
+                ['green', 'bottom', 1],
+                ['violet', 'bottom', 6],
+                ['cyan', 'top', 5],
+                ['lime', 'top', 4],
+                ['red', 'bottom', 0]
+            ]
+        };
+    }
+    
+    
+        // Сложный тестовый уровень 118
+    if (number === 118) {
+        return {
+            name: 'Лабиринт',
+            size: 8,
+            hint: 'Фигуры мешают друг другу. Сначала освободи пространство.',
+
+            blocks: [
+                ['coral', 0, 0, 2, 2],
+                ['teal', 2, 0, 2, 2],
+                ['yellow', 4, 0, 2, 2],
+                ['blue', 6, 0, 2, 2],
+
+                ['pink', 0, 2, 2, 2],
+                ['green', 2, 2, 2, 2],
+                ['violet', 4, 2, 2, 2],
+                ['cyan', 6, 2, 2, 2],
+
+                ['lime', 0, 4, 2, 2],
+                ['red', 2, 4, 2, 2],
+                ['orange', 4, 4, 2, 2],
+                ['purple', 6, 4, 2, 2]
+            ],
+
+            obstacles: [],
+
+            gates: [
+                ['coral', 'right', 2],
+                ['teal', 'bottom', 6],
+                ['yellow', 'left', 6],
+                ['blue', 'bottom', 0],
+
+                ['pink', 'top', 6],
+                ['green', 'right', 0],
+                ['violet', 'bottom', 2],
+                ['cyan', 'left', 2],
+
+                ['lime', 'top', 0],
+                ['red', 'right', 6],
+                ['orange', 'top', 2],
+                ['purple', 'left', 0]
+            ]
+        };
+    }
+    
+
+    // Уровень 119 — разные размеры фигур
+    if (number === 119) {
+        return {
+            name: 'Переплетение',
+            size: 8,
+            hint: 'Фигуры разного размера. Освобождай место для манёвра.',
+
+            blocks: [
+                ['coral', 0, 0, 2, 2],
+                ['teal', 0, 2, 2, 2],
+                ['yellow', 0, 4, 2, 2],
+
+                ['blue', 2, 0, 3, 3],
+                ['pink', 2, 3, 3, 2],
+                ['green', 2, 5, 3, 2],
+
+                ['violet', 5, 0, 1, 2],
+                ['cyan', 5, 2, 1, 2],
+                ['lime', 5, 4, 1, 1],
+                ['red', 5, 5, 1, 1],
+
+                ['orange', 6, 0, 2, 3],
+                ['purple', 6, 3, 2, 3]
+            ],
+
+            obstacles: [],
+
+            gates: [
+                ['coral', 'left', 0],
+                ['teal', 'left', 2],
+                ['yellow', 'left', 4],
+                ['green', 'left', 6],
+
+                ['orange', 'right', 0],
+                ['purple', 'right', 4],
+
+                ['blue', 'top', 0],
+                ['violet', 'top', 3],
+                ['cyan', 'top', 4],
+
+                ['pink', 'bottom', 0],
+                ['lime', 'bottom', 3],
+                ['red', 'bottom', 4]
+            ]
+        };
+    }
+
+
+if (number === 126) {
+    return {
+        name: 'Плотная блокада',
+        size: 8,
+        hint: 'Поле забито фигурами. Освободи проходы и найди выход.',
+
+        blocks: [
+            ['coral', 0, 0, 3, 2],
+            ['teal', 3, 0, 2, 2],
+            ['yellow', 5, 0, 3, 2],
+
+            ['blue', 0, 2, 2, 2],
+            ['pink', 2, 2, 2, 3],
+            ['green', 4, 2, 2, 2],
+            ['violet', 6, 2, 2, 2],
+
+            ['cyan', 0, 5, 3, 2],
+            ['lime', 3, 5, 2, 2],
+            ['red', 5, 5, 3, 2],
+
+            ['orange', 0, 7, 2, 1],
+            ['purple', 3, 7, 2, 1]
+        ],
+
+        obstacles: [],
+
+        gates: [
+            ['coral', 'left', 0],
+            ['blue', 'left', 2],
+            ['lime', 'left', 5],
+
+            ['yellow', 'right', 0],
+            ['violet', 'right', 2],
+            ['red', 'right', 5],
+
+            ['orange', 'top', 0],
+            ['teal', 'top', 3],
+            ['green', 'top', 6],
+
+            ['cyan', 'bottom', 0],
+            ['pink', 'bottom', 3],
+            ['purple', 'bottom', 6]
+        ]
+    };
+}
+
+
+
+    if (number <= LEVELS.length) {
+        return LEVELS[number - 1];
+    }
+
+    if (!generatedLevels[number]) {
+        generatedLevels[number] = generateLevel(number);
+    }
+
+    return generatedLevels[number];
+}
+
+        /* ЗАПУСК УРОВНЯ */
+
+        function startLevel(number) {
+
+                        if (number < 1) {
+                number = 1;
+            }
+            
+            level = number;
+            
+            const data = getLevelData(number);
+            boardSize = data.size || 6;
+            
+            blocks = data.blocks.map((block, index) => ({
+                id: index,
+                color: block[0],
+                x: block[1],
+                y: block[2],
+                w: block[3],
+                h: block[4]
+            }));
+            obstacles = data.obstacles || [];
+            movingObstaclePath = data.movingObstacle || null;
+            movingObstaclePosition = 0;
+            switchCell = data.switchCell || null;
+            lockedGateColor = data.lockedGateColor || null;
+            
+            switchCells = data.switchCells || (switchCell ? [switchCell] : []);
+            lockedGateColors = data.lockedGateColors || (lockedGateColor ? [lockedGateColor] : []);
+            activatedSwitches = [];
+            
+            switchActivated = false;
+            gates = data.gates.map(gate => {
+
+    const sourceIndex = Number.isInteger(gate[3])
+    ? gate[3]
+    : data.blocks.findIndex(block => block[0] === gate[0]);
+
+    const sourceBlock = data.blocks[sourceIndex];
+
+    const span = (
+        gate[1] === 'left' ||
+        gate[1] === 'right'
+    )
+        ? sourceBlock[4]
+        : sourceBlock[3];
+
+    return {
+    color: gate[0],
+    side: gate[1],
+    pos: gate[2],
+    span: span,
+    blockId: sourceIndex
+};
+
+});
+
+            moves = 0;
+            drag = null;
+
+            levelFailed = false;
+
+            show('game');
+            render();
+            startTimer();
+
+        }
+
+
+        /* ОТРИСОВКА ПОЛЯ */
+
+        function render() {
+
+            const levelData = getLevelData(level);
+            const grid = $('grid');
+            grid.innerHTML = '';
+            
+            grid.style.setProperty('--board-size', boardSize);
+            $('blocks').style.setProperty('--board-size', boardSize);
+
+            for (let index = 0; index < boardSize * boardSize; index++) {
+
+    const x = index % boardSize;
+    const y = Math.floor(index / boardSize);
+
+    const cell = document.createElement('div');
+
+    const isCutout = obstacles.some(obstacle =>
+        obstacle.cutout &&
+        obstacle.x === x &&
+        obstacle.y === y
+    );
+
+    cell.className = isCutout ? 'cell cutout' : 'cell';
+
+    grid.appendChild(cell);
+
+}
+
+            $('levelTitle').textContent =
+                'Уровень ' + String(level).padStart(2, '0');
+
+            $('instruction').textContent =
+                levelData.hint
+
+            $('moveCount').textContent = moves;
+
+            $('remaining').textContent =
+                'Осталось блоков: ' + blocks.length;
+
+            const totalBlocks = levelData.blocks.length;
+            const completedBlocks = totalBlocks - blocks.length;
+
+            $('progressFill').style.width =
+                (completedBlocks / totalBlocks * 100) + '%';
+
+
+            /* ВЫХОДЫ */
+
+            $('gates').innerHTML = '';
+
+            gates.forEach(gate => {
+
+                const element = document.createElement('div');
+
+                const lockIndex = lockedGateColors.indexOf(gate.color);
+                const isLocked =
+                    lockIndex !== -1 &&
+                    !activatedSwitches[lockIndex];
+
+element.className =
+    'gate ' + gate.side + (isLocked ? ' locked' : '');
+
+                element.style.setProperty(
+                    '--gate',
+                    COLORS[gate.color]
+                );
+
+                const gap = 5;
+const gapsTotal = gap * (boardSize - 1);
+
+const gateLength = `calc(${gate.span / boardSize * 100}% + ${((gate.span - 1) * gap) - (gate.span * gapsTotal / boardSize)}px)`;
+
+const gatePosition = `calc(${gate.pos / boardSize * 100}% + ${(gate.pos * gap) - (gate.pos * gapsTotal / boardSize)}px)`;
+
+if (
+    gate.side === 'left' ||
+    gate.side === 'right'
+) {
+    element.style.height = gateLength;
+    element.style.top = gatePosition;
+} else {
+    element.style.width = gateLength;
+    element.style.left = gatePosition;
+}
+                $('gates').appendChild(element);
+
+            });
+
+
+            /* БЛОКИ */
+
+            const holder = $('blocks');
+holder.innerHTML = '';
+
+switchCells.forEach((cell, index) => {
+
+    if (activatedSwitches[index]) return;
+
+    const element = document.createElement('div');
+
+    element.className = 'switch-cell';
+
+    element.style.setProperty(
+        '--switch-color',
+        COLORS[lockedGateColors[index]]
+    );
+
+    element.style.gridColumn =
+        `${cell.x + 1} / span 1`;
+
+    element.style.gridRow =
+        `${cell.y + 1} / span 1`;
+
+    element.innerHTML = '<span>⚡</span>';
+
+    holder.appendChild(element);
+});
+
+obstacles.filter(obstacle => !obstacle.cutout).forEach(obstacle => {
+
+    const element = document.createElement('div');
+
+    element.className = 'obstacle';
+
+    element.style.gridColumn =
+        `${obstacle.x + 1} / span 1`;
+
+    element.style.gridRow =
+        `${obstacle.y + 1} / span 1`;
+
+    holder.appendChild(element);
+
+});
+
+if (
+    movingObstaclePath &&
+    movingObstaclePath[movingObstaclePosition]
+) {
+    const obstacle = movingObstaclePath[movingObstaclePosition];
+
+    const element = document.createElement('div');
+    element.className = 'obstacle moving-obstacle';
+
+    element.style.gridColumn =
+        `${obstacle.x + 1} / span 1`;
+
+    element.style.gridRow =
+        `${obstacle.y + 1} / span 1`;
+
+    holder.appendChild(element);
+}
+
+blocks.forEach(block => {
+
+                const element = document.createElement('div');
+
+                element.className = 'block';
+                element.dataset.id = block.id;
+                element.style.background = COLORS[block.color];
+
+                element.style.gridColumn =
+                    `${block.x + 1} / span ${block.w}`;
+
+                element.style.gridRow =
+                    `${block.y + 1} / span ${block.h}`;
+
+                element.innerHTML = '<span class="dot"></span>';
+
+                element.addEventListener('pointerdown', beginDrag);
+
+                holder.appendChild(element);
+
+            });
+
+        }
+
+
+        /* ПРОВЕРКА ЗАНЯТЫХ КЛЕТОК */
+
+        function occupied(x, y, width, height, ignore) {
+
+    if (
+        x < 0 ||
+        y < 0 ||
+        x + width > boardSize ||
+        y + height > boardSize
+    ) {
+        return true;
+    }
+
+    const overlapsBlock = blocks.some(block => {
+
+    if (block.id === ignore) {
+        return false;
+    }
+
+    return (
+        x < block.x + block.w &&
+        x + width > block.x &&
+        y < block.y + block.h &&
+        y + height > block.y
+    );
+
+});
+
+if (overlapsBlock) return true;
+
+const overlapsStaticObstacle = obstacles.some(obstacle => (
+    x < obstacle.x + 1 &&
+    x + width > obstacle.x &&
+    y < obstacle.y + 1 &&
+    y + height > obstacle.y
+));
+
+if (overlapsStaticObstacle) return true;
+
+if (
+    movingObstaclePath &&
+    movingObstaclePath[movingObstaclePosition]
+) {
+    const moving = movingObstaclePath[movingObstaclePosition];
+
+    if (
+        x < moving.x + 1 &&
+        x + width > moving.x &&
+        y < moving.y + 1 &&
+        y + height > moving.y
+    ) {
+        return true;
+    }
+}
+
+return false;
+
+}
+
+function advanceMovingObstacle() {
+
+    if (!movingObstaclePath) return;
+
+    const nextPosition = movingObstaclePosition === 0 ? 1 : 0;
+    const next = movingObstaclePath[nextPosition];
+
+    const blockedByBlock = blocks.some(block => (
+        next.x >= block.x &&
+        next.x < block.x + block.w &&
+        next.y >= block.y &&
+        next.y < block.y + block.h
+    ));
+
+    const blockedByStatic = obstacles.some(obstacle => (
+        obstacle.x === next.x &&
+        obstacle.y === next.y
+    ));
+
+    if (!blockedByBlock && !blockedByStatic) {
+        movingObstaclePosition = nextPosition;
+    }
+}
+
+        /* ПЕРЕТАСКИВАНИЕ */
+
+function beginDrag(event) {
+    if (drag) return;
+
+    event.preventDefault();
+
+    const element = event.currentTarget;
+
+    const block = blocks.find(item => {
+        return item.id === Number(element.dataset.id);
+    });
+
+    if (!block) return;
+
+    drag = {
+        id: block.id,
+        pointerId: event.pointerId,
+
+        startX: event.clientX,
+        startY: event.clientY,
+
+        startBlockX: block.x,
+        startBlockY: block.y,
+
+        axisStartX: event.clientX,
+        axisStartY: event.clientY,
+
+        origX: block.x,
+        origY: block.y,
+
+        axis: null,
+        el: element
+    };
+
+    element.classList.add('dragging');
+
+    window.addEventListener('pointermove', moveDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+}
+
+
+
+
+
+function moveDrag(event) {
+
+    if (!drag) return;
+    
+    event.preventDefault();
+
+    const block = blocks.find(item => item.id === drag.id);
+    if (!block) return;
+
+    const board = $('board').getBoundingClientRect();
+    const inner = board.width - 24;
+    const gap = 5;
+    const unit = (inner - gap * (boardSize - 1)) / boardSize;
+    const cellStep = unit + gap;
+
+    const deltaX = event.clientX - drag.startX;
+    const deltaY = event.clientY - drag.startY;
+
+    const targetX = Math.max(
+        0,
+        Math.min(
+            boardSize - block.w,
+            drag.startBlockX + Math.round(deltaX / cellStep)
+        )
+    );
+
+    const targetY = Math.max(
+        0,
+        Math.min(
+            boardSize - block.h,
+            drag.startBlockY + Math.round(deltaY / cellStep)
+        )
+    );
+
+    const queue = [{
+        x: block.x,
+        y: block.y
+    }];
+
+    const visited = new Map();
+
+    visited.set(`${block.x},${block.y}`, null);
+
+    const directions = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1]
+    ];
+
+    let targetKey = `${targetX},${targetY}`;
+
+    while (queue.length > 0) {
+
+        const current = queue.shift();
+
+        if (
+            current.x === targetX &&
+            current.y === targetY
+        ) {
+            break;
+        }
+
+        for (const [dx, dy] of directions) {
+
+            const nextX = current.x + dx;
+            const nextY = current.y + dy;
+
+            const key = `${nextX},${nextY}`;
+
+            if (visited.has(key)) continue;
+
+            if (
+                occupied(
+                    nextX,
+                    nextY,
+                    block.w,
+                    block.h,
+                    block.id
+                )
+            ) {
+                continue;
+            }
+
+            visited.set(
+                key,
+                `${current.x},${current.y}`
+            );
+
+            queue.push({
+                x: nextX,
+                y: nextY
+            });
+
+        }
+
+    }
+
+    // Если нужная клетка недоступна,
+    // выбираем ближайшую достижимую
+
+    if (!visited.has(targetKey)) {
+
+        let bestDistance = Infinity;
+
+        for (const key of visited.keys()) {
+
+            const [x, y] = key.split(',').map(Number);
+
+            const distance =
+                Math.abs(targetX - x) +
+                Math.abs(targetY - y);
+
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                targetKey = key;
+            }
+
+        }
+
+    }
+
+// Двигаем блок только на один шаг по найденному маршруту
+
+const startKey = `${block.x},${block.y}`;
+
+let nextKey = targetKey;
+let pathGuard = 0;
+
+while (
+    visited.get(nextKey) !== startKey &&
+    visited.get(nextKey) !== null &&
+    pathGuard < boardSize * boardSize
+) {
+    const parentKey = visited.get(nextKey);
+
+    if (!parentKey || !visited.has(parentKey)) {
+        return;
+    }
+
+    nextKey = parentKey;
+    pathGuard++;
+}
+
+if (pathGuard >= boardSize * boardSize) {
+    return;
+}
+
+const [newX, newY] = nextKey.split(',').map(Number);
+
+block.x = newX;
+block.y = newY;
+
+if (
+    block.x !== drag.lastSoundX ||
+    block.y !== drag.lastSoundY
+) {
+    playTone(420, 0.045, 0.035);
+    vibrate(8);
+
+    drag.lastSoundX = block.x;
+    drag.lastSoundY = block.y;
+}
+
+    const offsetX = Math.max(
+        -cellStep * 0.45,
+        Math.min(
+            cellStep * 0.45,
+            deltaX - (block.x - drag.startBlockX) * cellStep
+        )
+    );
+
+    const offsetY = Math.max(
+        -cellStep * 0.45,
+        Math.min(
+            cellStep * 0.45,
+            deltaY - (block.y - drag.startBlockY) * cellStep
+        )
+    );
+
+    drag.el.style.gridColumn =
+        `${block.x + 1} / span ${block.w}`;
+
+    drag.el.style.gridRow =
+        `${block.y + 1} / span ${block.h}`;
+
+    drag.el.style.transform =
+        `translate(${offsetX}px, ${offsetY}px)`;
+
+}
+
+
+
+        /* ЗАВЕРШЕНИЕ ПЕРЕТАСКИВАНИЯ */
+
+        function endDrag(event) {
+
+            if (!drag) return;
+            window.removeEventListener('pointermove', moveDrag);
+            window.removeEventListener('pointerup', endDrag);
+            window.removeEventListener('pointercancel', endDrag);
+
+
+            const currentDrag = drag;
+
+            const block = blocks.find(item => {
+                return item.id === currentDrag.id;
+            });
+            
+            if (!block) {
+                drag = null;
+                return;
+            }
+
+            currentDrag.el.classList.remove('dragging');
+
+switchCells.forEach((cell, index) => {
+
+    if (activatedSwitches[index]) return;
+
+    if (
+        block.x <= cell.x &&
+        cell.x < block.x + block.w &&
+        block.y <= cell.y &&
+        cell.y < block.y + block.h
+    ) {
+        activatedSwitches[index] = true;
+        playTone(880, 0.2, 0.08);
+        vibrate(40);
+    }
+});
+
+switchActivated =
+    switchCells.length > 0 &&
+    activatedSwitches.length === switchCells.length &&
+    activatedSwitches.every(Boolean);
+
+const rect = $('board').getBoundingClientRect();
+const edge = 40;
+
+const gate = gates.find(item => {
+
+    const lockIndex = lockedGateColors.indexOf(item.color);
+
+if (
+    item.color !== block.color ||
+    !gateAlign(item, block) ||
+    (
+        lockIndex !== -1 &&
+        !activatedSwitches[lockIndex]
+    )
+) {
+    return false;
+}
+
+    if (item.side === 'left') {
+        return event.clientX <= rect.left + edge;
+    }
+
+    if (item.side === 'right') {
+        return event.clientX >= rect.right - edge;
+    }
+
+    if (item.side === 'top') {
+        return event.clientY <= rect.top + edge;
+    }
+
+    if (item.side === 'bottom') {
+        return event.clientY >= rect.bottom - edge;
+    }
+
+    return false;
+
+});
+
+            if (gate) {
+
+    playTone(660, 0.12, 0.06);
+        vibrate(25);
+
+    currentDrag.el.classList.add('exiting');
+
+    drag = null;
+
+    setTimeout(() => {
+
+        blocks = blocks.filter(item => {
+            return item.id !== block.id;
+        });
+
+        moves++;
+
+        advanceMovingObstacle();
+
+        render();
+
+        if (blocks.length === 0) {
+            completeLevel();
+        }
+
+    }, 280);
+
+    return;
+
+                if (blocks.length === 0) {
+                    render();
+                    completeLevel();
+                } else {
+                    render();
+                }
+
+                return;
+
+            }
+
+            if (
+                block.x !== currentDrag.startBlockX ||
+                block.y !== currentDrag.startBlockY
+            ) {
+                moves++;
+                advanceMovingObstacle();
+            }
+            
+            drag = null;
+            render();
+
+        }
+
+
+        /* СОВПАДЕНИЕ БЛОКА И ВЫХОДА */
+
+function gateAlign(gate, block) {
+
+    if (
+        gate.side === 'left' ||
+        gate.side === 'right'
+    ) {
+
+        const touchesEdge = gate.side === 'left'
+            ? block.x === 0
+            : block.x + block.w === boardSize;
+
+        return (
+            touchesEdge &&
+            block.y >= gate.pos &&
+            block.y + block.h <= gate.pos + gate.span
+        );
+
+    }
+
+    const touchesEdge = gate.side === 'top'
+        ? block.y === 0
+        : block.y + block.h === boardSize;
+
+    return (
+        touchesEdge &&
+        block.x >= gate.pos &&
+        block.x + block.w <= gate.pos + gate.span
+    );
+
+}
+
+
+
+function playVictoryEffect() {
+
+    const board = $('board');
+    const colors = Object.values(COLORS);
+
+    board.classList.remove('victory');
+
+    void board.offsetWidth;
+
+    board.classList.add('victory');
+
+    for (let i = 0; i < 28; i++) {
+
+        const particle = document.createElement('div');
+
+        particle.className = 'victory-particle';
+
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+
+        particle.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 55 + Math.random() * 130;
+
+        particle.style.setProperty(
+            '--move-x',
+            Math.cos(angle) * distance + 'px'
+        );
+
+        particle.style.setProperty(
+            '--move-y',
+            Math.sin(angle) * distance + 'px'
+        );
+
+        board.appendChild(particle);
+
+        particle.addEventListener('animationend', () => {
+            particle.remove();
+        }, { once: true });
+
+    }
+
+    setTimeout(() => {
+        board.classList.remove('victory');
+    }, 500);
+
+}
+
+        /* ЗАВЕРШЕНИЕ УРОВНЯ */
+
+        function completeLevel() {
+            stopTimer();
+            playVictoryEffect();
+            vibrate([50, 40, 100]);
+            playTone(523, 0.16, 0.06);
+
+            setTimeout(() => playTone(659, 0.16, 0.06), 130);
+            
+            setTimeout(() => playTone(784, 0.28, 0.06), 260);
+            const next = level + 1;
+
+            if (next > unlocked) {
+
+                unlocked = next;
+
+                localStorage.setItem(
+                    'gateShiftUnlocked',
+                    unlocked
+                );
+
+            }
+
+            updateHome();
+
+            $('modalEyebrow').textContent =
+                'LEVEL ' + String(level).padStart(2, '0') + ' COMPLETE';
+
+            $('modalTitle').textContent = 'Отлично!';
+
+            $('modalText').textContent =
+                'Все блоки нашли свои выходы. Ходов: ' + moves + '.';
+
+              $('modalNext').textContent =
+            'СЛЕДУЮЩИЙ УРОВЕНЬ ↗';
+
+           setTimeout(() => {
+                $('modal').classList.add('show');
+            }, 700);
+
+        }
+
+
+        /* КНОПКИ */
+
+/* НАСТРОЙКИ И ТЕМА */
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle(
+        'dark-theme',
+        theme === 'dark'
+    );
+
+    localStorage.setItem('gateShiftTheme', theme);
+
+    $('lightThemeBtn').classList.toggle(
+        'active',
+        theme === 'light'
+    );
+
+    $('darkThemeBtn').classList.toggle(
+        'active',
+        theme === 'dark'
+    );
+
+}
+
+$('settingsBtn').onclick = () => {
+    show('settings');
+};
+
+$('settingsBack').onclick = () => {
+    show('home');
+};
+
+$('achievementsBtn').onclick = () => {
+    updateHome();
+    show('achievements');
+};
+
+$('achievementsBack').onclick = () => {
+    show('home');
+};
+
+$('lightThemeBtn').onclick = () => {
+    applyTheme('light');
+};
+
+$('darkThemeBtn').onclick = () => {
+    applyTheme('dark');
+};
+
+$('resetProgressBtn').onclick = () => {
+
+    const confirmed = confirm(
+        'Ты действительно хочешь сбросить весь прогресс и начать с первого уровня?'
+    );
+
+    if (!confirmed) return;
+
+    unlocked = 1;
+
+    localStorage.setItem('gateShiftUnlocked', 1);
+
+    updateHome();
+
+    alert('Прогресс сброшен. Начинай сначала!');
+
+};
+
+const savedTheme = localStorage.getItem('gateShiftTheme') || 'light';
+applyTheme(savedTheme);
+
+/* ЗВУКОВЫЕ НАСТРОЙКИ */
+
+let soundEnabled =
+    localStorage.getItem('gateShiftSoundEnabled') !== 'false';
+
+let audioContext = null;
+
+function playTone(frequency, duration, volume = 0.07) {
+
+    if (!soundEnabled) return;
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+}
+
+function updateSoundButton() {
+
+    $('soundToggle').textContent = soundEnabled
+        ? '🔊 ЗВУК: ВКЛ'
+        : '🔇 ЗВУК: ВЫКЛ';
+
+    $('soundToggle').classList.toggle(
+        'active',
+        soundEnabled
+    );
+}
+
+$('soundToggle').onclick = () => {
+
+    soundEnabled = !soundEnabled;
+
+    localStorage.setItem(
+        'gateShiftSoundEnabled',
+        soundEnabled
+    );
+
+    updateSoundButton();
+};
+
+updateSoundButton();
+
+/* НАСТРОЙКИ ВИБРАЦИИ */
+
+let vibrationEnabled =
+    localStorage.getItem('gateShiftVibration') !== 'false';
+
+function vibrate(pattern) {
+
+    if (!vibrationEnabled) return;
+
+    if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+    }
+}
+
+function updateVibrationButton() {
+
+    $('vibrationToggle').textContent = vibrationEnabled
+        ? '📳 ВИБРАЦИЯ: ВКЛ'
+        : '📴 ВИБРАЦИЯ: ВЫКЛ';
+
+    $('vibrationToggle').classList.toggle(
+        'active',
+        vibrationEnabled
+    );
+}
+
+$('vibrationToggle').onclick = () => {
+
+    vibrationEnabled = !vibrationEnabled;
+
+    localStorage.setItem(
+        'gateShiftVibration',
+        vibrationEnabled
+    );
+
+    updateVibrationButton();
+};
+
+updateVibrationButton();
+
+        $('playBtn').onclick = () => {
+            startLevel(unlocked);
+        };
+
+          $('exitGame').onclick = () => {
+            stopTimer();
+            updateHome();
+            show('home');
+        };
+
+        $('restart').onclick = () => {
+            startLevel(level);
+        };
+
+      $('modalNext').onclick = () => {
+
+    if (levelFailed) {
+        startLevel(level);
+    } else {
+        startLevel(level + 1);
+    }
+
+};
+
+          $('modalHome').onclick = () => {
+            stopTimer();
+            updateHome();
+            show('home');
+        };
+
+
+        /* ПЕРВЫЙ ЗАПУСК */
+
+        updateHome();
+
+    </script>
+
+</body>
+</html>

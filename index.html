@@ -4082,9 +4082,13 @@ function playVictoryEffect() {
               $('modalNext').textContent =
             'СЛЕДУЮЩИЙ УРОВЕНЬ ↗';
 
-           setTimeout(() => {
-                $('modal').classList.add('show');
-            }, 700);
+            showInterstitialThen(() => {
+            
+                setTimeout(() => {
+                    $('modal').classList.add('show');
+                }, 700);
+            
+            });
 
         }
 

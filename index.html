@@ -4323,6 +4323,44 @@ updateVibrationButton();
         } else {
             console.warn('Playgama Bridge не загружен');
         }
+
+        function showInterstitialThen(callback) {
+
+    if (
+        !playgamaReady ||
+        !window.bridge.advertisement ||
+        !window.bridge.advertisement.isInterstitialSupported
+    ) {
+        callback();
+        return;
+    }
+
+    let finished = false;
+
+    window.bridge.advertisement.on(
+        'interstitial_state_changed',
+        (state) => {
+
+            if (
+                (state === 'closed' || state === 'failed') &&
+                !finished
+            ) {
+                finished = true;
+                callback();
+            }
+
+        }
+    );
+
+    try {
+        window.bridge.advertisement.showInterstitial();
+    } catch (error) {
+        if (!finished) {
+            finished = true;
+            callback();
+        }
+    }
+}
         
             </script>
 

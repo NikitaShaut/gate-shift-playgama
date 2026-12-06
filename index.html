@@ -2896,19 +2896,48 @@ return {
         let currentLanguage =
             localStorage.getItem('gateShiftLanguage') || 'en';
         
-        function applyLanguageButtons() {
-        
-            $('englishLanguageBtn').classList.toggle(
-                'active',
-                currentLanguage === 'en'
-            );
-        
-            $('russianLanguageBtn').classList.toggle(
-                'active',
-                currentLanguage === 'ru'
-            );
-        
-        }
+function applyLanguageButtons() {
+
+    $('englishLanguageBtn').classList.toggle(
+        'active',
+        currentLanguage === 'en'
+    );
+
+    $('russianLanguageBtn').classList.toggle(
+        'active',
+        currentLanguage === 'ru'
+    );
+
+    const isEnglish = currentLanguage === 'en';
+
+    // ACHIEVEMENTS SCREEN
+
+    document.querySelector('#achievements .brand').textContent =
+        isEnglish ? 'ACHIEVEMENTS' : 'ДОСТИЖЕНИЯ';
+
+    $('achievementsBack').textContent =
+        isEnglish ? '← BACK' : '← НАЗАД';
+
+    document.querySelector('#achievements .eyebrow').textContent =
+        isEnglish ? 'YOUR REWARDS' : 'ТВОИ НАГРАДЫ';
+
+    const achievementNames = isEnglish
+        ? ['First Escape', 'Beginner', 'Tactician', 'Master', 'Expert', 'Legend']
+        : ['Первый выход', 'Новичок', 'Тактик', 'Мастер', 'Эксперт', 'Легенда'];
+
+    const achievementDescriptions = isEnglish
+        ? ['Complete 1 level', 'Complete 10 levels', 'Complete 25 levels', 'Complete 50 levels', 'Complete 100 levels', 'Complete 200 levels']
+        : ['Пройти 1 уровень', 'Пройти 10 уровней', 'Пройти 25 уровней', 'Пройти 50 уровней', 'Пройти 100 уровней', 'Пройти 200 уровней'];
+
+    document.querySelectorAll('.achievement-card').forEach((card, index) => {
+        card.querySelector('.achievement-name').textContent =
+            achievementNames[index];
+
+        card.querySelector('.achievement-desc').textContent =
+            achievementDescriptions[index];
+    });
+
+}
         
         function setLanguage(language) {
         

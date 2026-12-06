@@ -2891,6 +2891,50 @@ return {
 
         const $ = id => document.getElementById(id);
 
+        /* LANGUAGE SETTINGS */
+        
+        let currentLanguage =
+            localStorage.getItem('gateShiftLanguage') || 'en';
+        
+        function applyLanguageButtons() {
+        
+            $('englishLanguageBtn').classList.toggle(
+                'active',
+                currentLanguage === 'en'
+            );
+        
+            $('russianLanguageBtn').classList.toggle(
+                'active',
+                currentLanguage === 'ru'
+            );
+        
+        }
+        
+        function setLanguage(language) {
+        
+            currentLanguage = language;
+        
+            localStorage.setItem(
+                'gateShiftLanguage',
+                language
+            );
+        
+            document.documentElement.lang = language;
+        
+            applyLanguageButtons();
+        
+        }
+        
+        $('englishLanguageBtn').onclick = () => {
+            setLanguage('en');
+        };
+        
+        $('russianLanguageBtn').onclick = () => {
+            setLanguage('ru');
+        };
+        
+        setLanguage(currentLanguage);
+        
         let unlocked = Math.max(
             1,
             Number(localStorage.getItem('gateShiftUnlocked') || 1)

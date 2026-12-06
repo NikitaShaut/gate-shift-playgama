@@ -2936,7 +2936,52 @@ function applyLanguageButtons() {
         card.querySelector('.achievement-desc').textContent =
             achievementDescriptions[index];
     });
+    // SETTINGS SCREEN
 
+    document.querySelector('#settings .brand').textContent =
+        isEnglish ? 'SETTINGS' : 'НАСТРОЙКИ';
+
+    $('settingsBack').textContent =
+        isEnglish ? '← BACK' : '← НАЗАД';
+
+    const settingsTexts = document.querySelectorAll('#settings .settings-content .eyebrow');
+
+    settingsTexts[0].textContent = isEnglish ? 'APPEARANCE' : 'ВНЕШНИЙ ВИД';
+    settingsTexts[1].textContent = isEnglish ? 'LANGUAGE' : 'ЯЗЫК';
+    settingsTexts[2].textContent = isEnglish ? 'YOUR PROGRESS' : 'ТВОЙ ПРОГРЕСС';
+    settingsTexts[3].textContent = isEnglish ? 'SOUND' : 'ЗВУК';
+    settingsTexts[4].textContent = isEnglish ? 'VIBRATION' : 'ВИБРАЦИЯ';
+
+    document.querySelector('#settings h2').textContent =
+        isEnglish ? 'Theme' : 'Тема оформления';
+
+    document.querySelector('#settings .settings-content p').textContent =
+        isEnglish ? 'Choose your game theme' : 'Выбери оформление игры';
+
+    $('lightThemeBtn').textContent = isEnglish ? '☀️ Light' : '☀️ Светлая';
+    $('darkThemeBtn').textContent = isEnglish ? '🌙 Dark' : '🌙 Тёмная';
+
+    const progressLabels = document.querySelectorAll('#settings .theme-options .theme-option div:first-child');
+
+    progressLabels[0].textContent = isEnglish ? 'COMPLETED' : 'ПРОЙДЕНО';
+    progressLabels[1].textContent = isEnglish ? 'NEXT LEVEL' : 'СЛЕДУЮЩИЙ УРОВЕНЬ';
+
+    $('resetProgressBtn').textContent =
+        isEnglish ? '↻ RESET PROGRESS' : '↻ СБРОСИТЬ ПРОГРЕСС';
+
+    updateSoundButton();
+    updateVibrationButton();
+
+    // GAME SCREEN
+
+    $('restart').textContent =
+        isEnglish ? '↻ RESTART' : '↻ СБРОС';
+
+    $('timer').firstChild.textContent =
+        isEnglish ? 'TIME: ' : 'ВРЕМЯ: ';
+
+    $('moveCount').parentElement.firstChild.textContent =
+        isEnglish ? 'MOVES: ' : 'ХОДЫ: ';
 }
         
         function setLanguage(language) {
@@ -4256,7 +4301,9 @@ $('darkThemeBtn').onclick = () => {
 $('resetProgressBtn').onclick = () => {
 
     const confirmed = confirm(
-        'Ты действительно хочешь сбросить весь прогресс и начать с первого уровня?'
+        currentLanguage === 'en'
+            ? 'Are you sure you want to reset all progress and start from level 1?'
+            : 'Ты действительно хочешь сбросить весь прогресс и начать с первого уровня?'
     );
 
     if (!confirmed) return;
@@ -4267,7 +4314,11 @@ $('resetProgressBtn').onclick = () => {
 
     updateHome();
 
-    alert('Прогресс сброшен. Начинай сначала!');
+    alert(
+        currentLanguage === 'en'
+            ? 'Progress reset. Start again!'
+            : 'Прогресс сброшен. Начинай сначала!'
+    );
 
 };
 
@@ -4319,14 +4370,11 @@ function playTone(frequency, duration, volume = 0.07) {
 
 function updateSoundButton() {
 
-    $('soundToggle').textContent = soundEnabled
-        ? '🔊 ЗВУК: ВКЛ'
-        : '🔇 ЗВУК: ВЫКЛ';
+    $('soundToggle').textContent = currentLanguage === 'en'
+        ? (soundEnabled ? '🔊 SOUND: ON' : '🔇 SOUND: OFF')
+        : (soundEnabled ? '🔊 ЗВУК: ВКЛ' : '🔇 ЗВУК: ВЫКЛ');
 
-    $('soundToggle').classList.toggle(
-        'active',
-        soundEnabled
-    );
+    $('soundToggle').classList.toggle('active', soundEnabled);
 }
 
 $('soundToggle').onclick = () => {
@@ -4359,14 +4407,11 @@ function vibrate(pattern) {
 
 function updateVibrationButton() {
 
-    $('vibrationToggle').textContent = vibrationEnabled
-        ? '📳 ВИБРАЦИЯ: ВКЛ'
-        : '📴 ВИБРАЦИЯ: ВЫКЛ';
+    $('vibrationToggle').textContent = currentLanguage === 'en'
+        ? (vibrationEnabled ? '📳 VIBRATION: ON' : '📴 VIBRATION: OFF')
+        : (vibrationEnabled ? '📳 ВИБРАЦИЯ: ВКЛ' : '📴 ВИБРАЦИЯ: ВЫКЛ');
 
-    $('vibrationToggle').classList.toggle(
-        'active',
-        vibrationEnabled
-    );
+    $('vibrationToggle').classList.toggle('active', vibrationEnabled);
 }
 
 $('vibrationToggle').onclick = () => {

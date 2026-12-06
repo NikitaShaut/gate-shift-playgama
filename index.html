@@ -4304,7 +4304,27 @@ updateVibrationButton();
 
         updateHome();
 
-    </script>
+        /* PLAYGAMA BRIDGE */
+
+        let playgamaReady = false;
+        
+        if (
+            window.bridge &&
+            typeof window.bridge.initialize === 'function'
+        ) {
+            window.bridge.initialize()
+                .then(() => {
+                    playgamaReady = true;
+                    console.log('Playgama Bridge готов');
+                })
+                .catch((error) => {
+                    console.warn('Playgama Bridge недоступен:', error);
+                });
+        } else {
+            console.warn('Playgama Bridge не загружен');
+        }
+        
+            </script>
 
 </body>
 </html>
